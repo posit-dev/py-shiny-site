@@ -127,7 +127,8 @@ palmerpenguins
 
 ##### Widgets
 
-See the [Jupyter Widgets article](jupyter-widgets.qmd) for more information on rendering Jupyter Widgets in Shiny.
+The [shinywidgets](https://shinywidgets.org/) package brings dozens of popular widget libraries to Shiny, from charts and maps to 3D scenes and data explorers.
+See the [Jupyter Widgets article](jupyter-widgets.qmd) for the main ideas, and [shinywidgets.org](https://shinywidgets.org/) for an in-depth guide to each library.
 
 ::: {.panel-tabset .panel-pills}
 
@@ -274,8 +275,8 @@ pydeck==0.8.0
 
 ##### Other
 
-Many [other awesome Python packages](https://github.com/markusschanta/awesome-jupyter#visualization) provide widgets that are compatible with Shiny.
-In general, you can render them by applying the `@render_widget` decorator.
+shinywidgets has a dedicated decorator for [dozens more libraries](https://shinywidgets.org/guide/choosing-a-widget/), like `@render_ipyleaflet`, `@render_itables`, and `@render_lonboard`.
+Any other [ipywidget](https://ipywidgets.readthedocs.io/en/latest/) renders with the general-purpose `@render_widget` decorator.
 
 ```python
 import shiny.express

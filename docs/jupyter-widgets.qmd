@@ -4,113 +4,53 @@ aliases:
   - ipywidgets.html
 ---
 
-Shiny fully supports [ipywidgets](https://ipywidgets.readthedocs.io/en/latest/) (aka Jupyter Widgets) via the [shinywidgets](https://github.com/posit-dev/py-shinywidgets) package.
-Many notable Python packages build on ipywidgets to provide highly interactive widgets in Jupyter notebooks, including:
+Shiny's built-in outputs cover tables, text, and static plots.
+For interactive charts, maps, 3D scenes, and more, Shiny uses [Jupyter Widgets](https://ipywidgets.readthedocs.io/en/latest/), via the [shinywidgets](https://shinywidgets.org/) package.
+If a Python library can display something interactive in a Jupyter notebook, it can probably do the same in a Shiny app, and shinywidgets lets you react to what users do with it.
 
-- Plots, like [altair](https://altair-viz.github.io/), [bokeh](https://docs.bokeh.org/en/latest/index.html), and [plotly](https://plotly.com/python/).
-- Maps, like [pydeck](https://deckgl.readthedocs.io/en/latest/index.html) and [ipyleaflet](https://ipyleaflet.readthedocs.io/en/latest/usage/index.html).
-- Tables, [ipydatagrid](https://pypi.org/project/ipydatagrid) and [ipysheet](https://pypi.org/project/ipysheet).
-- 3D visualizations, like [ipyvolume](https://pypi.org/project/ipyvolume) and [pythreejs](https://pypi.org/project/pythreejs).
-- Media streaming, like [ipywebrtc](https://pypi.org/project/ipywebrtc).
-- Other [awesome widgets](https://github.com/ml-tooling/best-of-jupyter#interactive-widgets--visualization)
+::: callout-tip
+### shinywidgets has its own website
 
-In this article, we'll learn how to leverage ipywidgets in Shiny, including how to [render](#get-started) them, [efficiently update](#efficient-updates) them, and [respond to user input](#user-input).
-
-::: callout-note
-### Not all Jupyter Widgets are ipywidgets
-
-Although the term "Jupyter Widgets" is often used to refer to ipywidgets, it's important to note that not all Jupyter Widgets are ipywidgets. For example, packages like [folium](https://python-visualization.github.io/folium/latest/) and [ipyvizzu](https://ipyvizzu.vizzuhq.com/latest/) aren't compatible with ipywidgets, but do provide a [`_repr_html_` method](https://ipython.readthedocs.io/en/stable/config/integrating.html#rich-display) for getting the HTML representation. It may be possible to display these widgets using Shiny's [`@render.ui`](../api/core/render.ui.qmd) decorator.
+[shinywidgets.org](https://shinywidgets.org/) is the complete guide: an in-depth page for each supported library, a [gallery](https://shinywidgets.org/gallery/) of full apps, and the [API reference](https://shinywidgets.org/reference/).
+This article covers the main ideas, so you can see what's possible and how to get started.
 :::
 
+## What's available
+
+shinywidgets includes a dedicated `@render_*` decorator for dozens of popular widget libraries, and each has its own guide on shinywidgets.org:
+
+- **Charts**: [plotly](https://shinywidgets.org/widgets/plotly/), [altair](https://shinywidgets.org/widgets/altair/), [bokeh](https://shinywidgets.org/widgets/bokeh/), [matplotlib](https://shinywidgets.org/widgets/matplotlib/), [holoviews](https://shinywidgets.org/widgets/holoviews/), and more
+- **Maps & geospatial**: [ipyleaflet](https://shinywidgets.org/widgets/ipyleaflet/), [lonboard](https://shinywidgets.org/widgets/lonboard/), [maplibre](https://shinywidgets.org/widgets/maplibre/), [kepler.gl](https://shinywidgets.org/widgets/keplergl/), [pydeck](https://shinywidgets.org/widgets/pydeck/), and more
+- **Tables & grids**: [itables](https://shinywidgets.org/widgets/itables/), [reactable](https://shinywidgets.org/widgets/reactable/), [perspective](https://shinywidgets.org/widgets/perspective/), [ipydatagrid](https://shinywidgets.org/widgets/ipydatagrid/)
+- **Data exploration**: [embedding-atlas](https://shinywidgets.org/widgets/embedding-atlas/), [mosaic](https://shinywidgets.org/widgets/mosaic/), [quak](https://shinywidgets.org/widgets/quak/), [pygwalker](https://shinywidgets.org/widgets/pygwalker/)
+- **3D**: [k3d](https://shinywidgets.org/widgets/k3d/), [pythreejs](https://shinywidgets.org/widgets/pythreejs/), [pyvista](https://shinywidgets.org/widgets/pyvista/), [ipyvolume](https://shinywidgets.org/widgets/ipyvolume/)
+- **Scientific**: [nglview](https://shinywidgets.org/widgets/nglview/), [niivue](https://shinywidgets.org/widgets/niivue/), [vizarr](https://shinywidgets.org/widgets/vizarr/), [mols2grid](https://shinywidgets.org/widgets/mols2grid/), and more
+- **Networks**: [ipycytoscape](https://shinywidgets.org/widgets/ipycytoscape/), [ipysigma](https://shinywidgets.org/widgets/ipysigma/)
+- **Input & drawing**: [drawdata](https://shinywidgets.org/widgets/drawdata/), [ipycanvas](https://shinywidgets.org/widgets/ipycanvas/), [ipyfilechooser](https://shinywidgets.org/widgets/ipyfilechooser/)
+
+Not sure which to use? [Choosing a widget](https://shinywidgets.org/guide/choosing-a-widget/) compares them by task.
+Any other widget works too; see [Any other widget](#any-widget).
 
 ## Installation
 
-To use ipywidgets in Shiny, start by installing `shinywidgets`:
+Install shinywidgets with an extra for each library you use.
+For example, the examples on this page need plotly, altair, and ipyleaflet:
 
 ```bash
-uv pip install shinywidgets
+uv pip install "shinywidgets[plotly,altair,ipyleaflet]"
 ```
 
-Then, install the ipywidgets that you'd like to use.
-For this article, we'll need the following:
+## Three ideas
 
-```bash
-uv pip install altair bokeh plotly ipyleaflet pydeck==0.8.0
-```
+Every widget app comes down to three ideas.
+Learn them once, with any widget, and they carry over to the rest.
 
-## Get started {#get-started}
+### Render {#render}
 
-To render an ipywidget you first define a reactive function that returns the widget and then decorate it with `@render_widget`. Some popular widgets like `altair` have specially-designed decorators for better ergonomics and we recommend using them if they exist.
-
-<!-- Note: this is copy/pasted from overview.qmd -->
+Return a figure, map, or scene from a function decorated with the matching `@render_*` decorator.
+It works like any other Shiny output: it re-renders when the inputs it reads change, and it fills its card or layout.
 
 ::: {.panel-tabset .panel-pills}
-
-##### Altair
-
-```{shinylive-python}
-#| standalone: true
-#| components: [editor, viewer]
-#| layout: vertical
-#| viewerHeight: 485
-
-from shiny.express import input, ui
-from shinywidgets import render_altair
-
-ui.input_selectize("var", "Select variable", choices=["bill_length_mm", "body_mass_g"])
-
-
-@render_altair
-def hist():
-    import altair as alt
-    from palmerpenguins import load_penguins
-    df = load_penguins()
-    return (
-        alt.Chart(df)
-        .mark_bar()
-        .encode(x=alt.X(f"{input.var()}:Q", bin=True), y="count()")
-    )
-## file: requirements.txt
-altair
-anywidget
-palmerpenguins
-```
-
-##### Bokeh
-
-```{shinylive-python}
-#| standalone: true
-#| components: [editor, viewer]
-#| layout: vertical
-#| viewerHeight: 485
-
-from shiny.express import input, ui
-from shinywidgets import render_bokeh
-
-ui.input_selectize(
-    "var", "Select variable",
-    choices=["bill_length_mm", "body_mass_g"]
-)
-
-@render_bokeh
-def hist():
-    from bokeh.plotting import figure
-    from palmerpenguins import load_penguins
-
-    p = figure(x_axis_label=input.var(), y_axis_label="count")
-    bins = load_penguins()[input.var()].value_counts().sort_index()
-    p.quad(
-        top=bins.values,
-        bottom=0,
-        left=bins.index - 0.5,
-        right=bins.index + 0.5,
-    )
-    return p
-## file: requirements.txt
-bokeh
-jupyter_bokeh
-xyzservices
-```
 
 ##### Plotly
 
@@ -118,294 +58,47 @@ xyzservices
 #| standalone: true
 #| components: [editor, viewer]
 #| layout: vertical
-#| viewerHeight: 485
+#| viewerHeight: 450
 
+import plotly.express as px
 from shiny.express import input, ui
 from shinywidgets import render_plotly
 
-ui.input_selectize(
-    "var", "Select variable",
-    choices=["bill_length_mm", "body_mass_g"]
-)
+tips = px.data.tips()
+
+ui.input_select("var", "Variable", choices=["total_bill", "tip"])
+
 
 @render_plotly
 def hist():
-    import plotly.express as px
-    from palmerpenguins import load_penguins
-    df = load_penguins()
-    return px.histogram(df, x=input.var())
+    return px.histogram(tips, x=input.var())
 
-## file: requirements.txt
-palmerpenguins
-plotly
-```
-
-##### Pydeck
-
-```{shinylive-python}
-#| standalone: true
-#| components: [editor, viewer]
-#| layout: vertical
-#| viewerHeight: 485
-
-import pydeck as pdk
-import shiny.express
-from shinywidgets import render_pydeck
-
-@render_pydeck
-def map():
-    UK_ACCIDENTS_DATA = "https://raw.githubusercontent.com/visgl/deck.gl-data/master/examples/3d-heatmap/heatmap-data.csv"
-
-    layer = pdk.Layer(
-        "HexagonLayer",  # `type` positional argument is here
-        UK_ACCIDENTS_DATA,
-        get_position=["lng", "lat"],
-        auto_highlight=True,
-        elevation_scale=50,
-        pickable=True,
-        elevation_range=[0, 3000],
-        extruded=True,
-        coverage=1,
-    )
-
-    # Set the viewport location
-    view_state = pdk.ViewState(
-        longitude=-1.415,
-        latitude=52.2323,
-        zoom=6,
-        min_zoom=5,
-        max_zoom=15,
-        pitch=40.5,
-        bearing=-27.36,
-    )
-
-    # Combined all of it and render a viewport
-    return pdk.Deck(layers=[layer], initial_view_state=view_state)
-## file: requirements.txt
-pydeck==0.8.0
-```
-
-##### Other
-
-Many [other awesome Python packages](https://github.com/markusschanta/awesome-jupyter#visualization) provide widgets that are compatible with Shiny.
-In general, you can render them by applying the `@render_widget` decorator.
-
-```python
-import shiny.express
-from shinywidgets import render_widget
-
-@render_widget
-def widget():
-    # Widget code goes here
-    ...
-```
-
-:::
-
-
-
-## Widget object
-
-In order to create rich user experiences like linked brushing, editable tables, and smooth transitions, it's useful to know how to [efficiently update](#efficient-updates) and [respond to user input](#user-input).
-In either case, we'll need access to the Python object underlying the rendered widget.
-This object is available as a property, named `widget`, on the render function.
-From this widget object, you can then access its attributes and methods.
-As we'll see later, [special widget attributes](https://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Basics.html#widget-properties) known as _traits_, can be used to [efficiently update](#efficient-updates) and [respond to user input](#user-input).
-
-::: callout-tip
-## Discovering traits
-
-If you're not sure what traits are available, you can use the `widget.traits()` method to list them.
-:::
-
-
-This `widget` object is always a subclass of `ipywidgets.Widget` and may be different from the object returned by the render function.
-For example, the `hist` function below returns `Figure`, but the `widget` property is a `FigureWidget` (a subclass of `ipywidgets.Widget`).
-In many cases, this is useful since `ipywidgets.Widget` provides a standard way to [efficiently update](#efficient-updates) and [respond to user input](#user-input) that shinywidgets knows how to handle.
-If you need the actual return value of the render function, you can access it via the `value` property.
-
-```{shinylive-python}
-#| standalone: true
-#| components: [editor, viewer]
-#| layout: vertical
-#| viewerHeight: 480
-from shiny.express import render
-from shinywidgets import render_plotly
-
-@render_plotly
-def hist():
-    import plotly.express as px
-    return px.histogram(px.data.tips(), x="tip")
-
-@render.code
-def info():
-    return str([type(hist.widget), type(hist.value)])
 ## file: requirements.txt
 pandas
 plotly
 ```
 
-
-
-::: callout-tip
-## Typing & class coercion
-
-The "main" API for notable packages like `altair`, `bokeh`, `plotly`, and `pydeck` don't subclass `ipywidgets.Widget` (so that they can be used outside of a notebook).
-Shinywidgets is aware of this and automatically coerces to the relevant subclass (e.g, plotly's `Figure` -> `FigureWidget`).
-
-As long as you're using the dedicated decorators for these packages (e.g., `@render_altair`), the widget property's type will know about the coercion (i.e., you'll get proper autocomplete and type checking on the `widget` property).
-:::
-
-
-## Efficient updates {#efficient-updates}
-
-If you've used ipywidgets before, you may know that widgets have traits that can be updated after the widget is created.
-It's often much more performant to update a widget's traits instead of re-creating it from from scratch, and so you should update a widget's traits when performance is critical.
-
-For example, in a notebook, you may have written a code cell like this to first display a map:
-
-```python
-import ipyleaflet as ipyl
-map = ipyl.Map()
-```
-
-Then, in a later cell, you may have updated the map's `center` trait to change the map's location:
-
-```python
-map.center = (51, 0)
-```
-
-With shinywidgets, we can do the same thing _reactively_ in Shiny by updating the `widget` property of the render function.
-For example, the following code creates a `map`, then updates the map's center whenever the dropdown changes.
+##### Altair
 
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
 #| layout: vertical
-#| viewerHeight: 400
-from shiny import reactive
-from shiny.express import input, ui
-from shinywidgets import render_widget
-import ipyleaflet as ipyl
+#| viewerHeight: 450
 
-city_centers = {
-    "London": (51.5074, 0.1278),
-    "Paris": (48.8566, 2.3522),
-    "New York": (40.7128, -74.0060)
-}
-
-ui.input_select("center", "Center", choices=list(city_centers.keys()))
-
-@render_widget
-def map():
-    return ipyl.Map(zoom=4)
-
-@reactive.effect
-def _():
-    map.widget.center = city_centers[input.center()]
-## file: requirements.txt
-ipyleaflet
-```
-
-::: callout-note
-## Re-render vs efficient update
-
-If the app above had used `@render_widget` instead of `@reactive.effect` to perform the update, then the map would be re-rendered from stratch every time `input.center` changes, which causes the map to flicker (instead of a smooth transition to the new location).
-:::
-
-
-
-## Respond to user input {#user-input}
-
-There are two different ways to respond to user input:
-
-1. [Reactive traits](#reactive-read)
-2. [Widget event callbacks](#event-callbacks)
-
-It's usually easiest to use reactive traits but you may need to use event callbacks if the event information isn't available as a trait.
-
-### Reactive traits {#reactive-read}
-
-If you've used ipywidgets before, you may know that widgets have traits that can be accessed and observed.
-For example, in a notebook, you may have written a code cell like this to display a map:
-
-```python
-import ipyleaflet as ipyl
-map = ipyl.Map()
-```
-
-Then, in a later cell, you may have read the map's `center` trait to get the current map's location:
-
-```python
-map.center
-```
-
-With shinywidgets, we can do the same thing _reactively_ in Shiny by using the `reactive_read()` function to read the trait in a reactive context.
-For example, the following example creates a `map`, then displays/updates the map's current center whenever the map is panned.
-
-```{shinylive-python}
-#| standalone: true
-#| components: [editor, viewer]
-#| layout: vertical
-#| viewerHeight: 460
-import ipyleaflet as ipyl
-from shiny.express import render
-from shinywidgets import reactive_read, render_widget
-
-"Click and drag to pan the map"
-
-@render_widget
-def map():
-    return ipyl.Map(zoom=2)
-
-@render.text
-def center():
-    cntr = reactive_read(map.widget, 'center')
-    return f"Current center: {cntr}"
-## file: requirements.txt
-ipyleaflet
-```
-
-::: callout-warning
-## Observable traits
-
-Under the hood, `reactive_read()` uses [ipywidgets' `observe()` method](https://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Events.html#traitlet-events) to observe changes to the relevant trait. So, any observable trait can be used with `reactive_read()`.
-:::
-
-Some widgets have attributes that _contain_ observable traits.
-One practical example of this is the `selections` attribute of altair's `JupyterChart` class, which has an [observable `point` trait](https://altair-viz.github.io/user_guide/interactions/jupyter_chart.html#point-selections).
-
-```{shinylive-python}
-#| standalone: true
-#| components: [editor, viewer]
-#| layout: vertical
-#| viewerHeight: 460
 import altair as alt
-from shiny.express import render
-from shinywidgets import reactive_read, render_altair
+from shiny.express import input, ui
+from shinywidgets import render_altair
 from vega_datasets import data
 
-"Click the legend to update the selection"
+cars = data.cars()
 
-@render.code
-def selection():
-    pt = reactive_read(jchart.widget.selections, "point")
-    return str(pt)
+ui.input_select("var", "Variable", choices=["Horsepower", "Miles_per_Gallon"])
+
 
 @render_altair
-def jchart():
-    brush = alt.selection_point(name="point", encodings=["color"], bind="legend")
-    return (
-        alt.Chart(data.cars())
-        .mark_point()
-        .encode(
-            x="Horsepower:Q",
-            y="Miles_per_Gallon:Q",
-            color=alt.condition(brush, "Origin:N", alt.value("grey")),
-        )
-        .add_params(brush)
-    )
-
+def hist():
+    return alt.Chart(cars).mark_bar().encode(x=alt.X(input.var(), bin=True), y="count()")
 
 ## file: requirements.txt
 altair
@@ -413,160 +106,163 @@ anywidget
 vega_datasets
 ```
 
-
-### Widget event callbacks {#event-callbacks}
-
-Sometimes, you may want to capture user interaction that isn't available through a widget trait.
-For example, `ipyleaflet.CircleMarker` has an `.on_click()` method that allows you to execute a callback when a marker is clicked. In this case, you'll want to define a callback that updates some `reactive.value` everytime its triggered to capture the relevant information. That way, the callback information can be used to cause invalidation of other outputs (or trigger reactive side-effects):
+##### ipyleaflet
 
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
 #| layout: vertical
 #| viewerHeight: 450
-import ipyleaflet as ipyl
-from shiny.express import render
-from shiny import reactive
-from shinywidgets import render_widget
 
-# Stores the number of clicks
-n_clicks = reactive.value(0)
+from ipyleaflet import Map, Marker
+from shiny.express import input, ui
+from shinywidgets import render_ipyleaflet
 
-# A click callback that updates the reactive value
-def on_click(**kwargs):
-    n_clicks.set(n_clicks() + 1)
+cities = {"London": (51.5074, -0.1278), "Paris": (48.8566, 2.3522)}
 
-# Create the map, add the CircleMarker, and register the map with Shiny
-@render_widget
+ui.input_select("city", "City", choices=list(cities))
+
+
+@render_ipyleaflet
 def map():
-    cm = ipyl.CircleMarker(location=(55, 360))
-    cm.on_click(on_click)
-    m = ipyl.Map(center=(53, 354), zoom=5)
-    m.add_layer(cm)
+    m = Map(center=(50, 1), zoom=5)
+    m.add(Marker(location=cities[input.city()]))
     return m
 
-@render.text
-def nClicks():
-    return f"Number of clicks: {n_clicks.get()}"
 ## file: requirements.txt
 ipyleaflet
 ```
 
-::: callout-tip
-#### Widgets can contain other widgets
-
-In the example above, we created a `CircleMarker` object, then added it to a `Map` object. Both of these objects subclass `ipywidgets.Widget`, so they both have traits that can be updated and read reactively.
 :::
 
+In Shiny Core, place `output_widget("id")` in the UI and define the decorated function in `server()`, just as you would with `ui.output_plot()` and `@render.plot`.
 
-## Layout & styling {#layout-styling}
+### React {#react}
 
-Layout and styling of ipywidgets can get a bit convoluted, partially due to potentially 3 levels of customization:
+Widgets report what users do with them: a click, a lasso selection, a map pan.
+shinywidgets exposes each of these as a **reactive accessor**, a method on the rendered output that you call from a reactive context, the same way you'd call `input.x()`.
+For example, `plot.clicked()` returns the clicked point, `map.center()` returns a map's center, and `plot.selected_rows(df)` returns the rows of your data that the user selected.
 
-1. The [ipywidgets API](https://ipywidgets.readthedocs.io/en/7.6.3/examples/Widget%20Styling.html).
-2. The widget implementation's API (e.g., `altair`'s `Chart`, `plotly`'s `Figure`, etc).
-3. Shiny's UI layer.
-
-Generally speaking, it's preferable to use the widget's layout API if it is available since the API is designed specifically for the widget. For example, if you want to set the size and theme of a plotly figure, can use its `update_layout` method:
+Lasso some points in the plot below to fill the table:
 
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
 #| layout: vertical
-#| viewerHeight: 285
+#| viewerHeight: 450
 
 import plotly.express as px
-from shiny.express import input, ui
+from shiny.express import render, ui
 from shinywidgets import render_plotly
 
-ui.input_selectize(
-    "theme", "Choose a theme",
-    choices=["plotly", "plotly_white", "plotly_dark"]
-)
+df = px.data.gapminder().query("year == 2007").reset_index(drop=True)
 
-@render_plotly
-def plot():
-    p = px.histogram(px.data.tips(), x="tip")
-    p.update_layout(template=input.theme(), height=200)
-    return p
+ui.page_opts(fillable=True)
+
+with ui.layout_columns(col_widths=[7, 5]):
+
+    @render_plotly(listen_to=["selected_rows"])
+    def plot():
+        fig = px.scatter(
+            df,
+            x="gdpPercap",
+            y="lifeExp",
+            color="continent",
+            log_x=True,
+            custom_data=[df.index],
+        )
+        return fig.update_layout(dragmode="lasso")
+
+    @render.data_frame
+    def rows():
+        return plot.selected_rows(df)[["country", "lifeExp", "gdpPercap"]].round(1)
+
 ## file: requirements.txt
 pandas
 plotly
 ```
 
+A few accessors that can send a lot of data, like plotly's selections and hover events, must be requested with `listen_to=`, as above.
+Each library's guide lists its accessors, and [Reacting to widgets](https://shinywidgets.org/guide/reacting-to-widgets/) covers the rules they all share.
 
-### Arranging widgets
+### Update in place {#update-in-place}
 
-The best way to include widgets in your application is to wrap them in one of Shiny's UI components.
-In addition to being quite expressive and flexible, these components make it easy to implement filling and responsive layouts.
-For example, the following code arranges two widgets side-by-side, and fills the available space:
+When an input changes, re-rendering builds a new widget from scratch, which resets zoom, selections, and other state the user created, and can flicker.
+To avoid that, change the live widget instead: the rendered widget object is available as `.widget`, and assigning to its attributes in a `@reactive.effect` updates the browser in place.
+
+Here, the map flies to each city instead of being rebuilt:
 
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
 #| layout: vertical
-#| viewerHeight: 250
+#| viewerHeight: 450
 
-import plotly.express as px
+from ipyleaflet import Map
+from shiny import reactive
 from shiny.express import input, ui
-from shinywidgets import render_plotly
+from shinywidgets import render_ipyleaflet
 
-ui.page_opts(title = "Filling layout", fillable = True)
+cities = {
+    "London": (51.5074, -0.1278),
+    "Paris": (48.8566, 2.3522),
+    "New York": (40.7128, -74.0060),
+}
 
-with ui.layout_columns():
-  @render_plotly
-  def plot1():
-      return px.histogram(px.data.tips(), y="tip")
+ui.input_select("city", "City", choices=list(cities))
 
-  @render_plotly
-  def plot2():
-      return px.histogram(px.data.tips(), y="total_bill")
+
+@render_ipyleaflet
+def map():
+    return Map(center=cities["London"], zoom=5)
+
+
+@reactive.effect
+def _():
+    map.widget.center = cities[input.city()]
+
 ## file: requirements.txt
-pandas
-plotly
+ipyleaflet
 ```
 
-::: callout-tip
-#### Layout gallery
+The render function never reads `input.city()`, so it runs only once.
+See [Updating in place](https://shinywidgets.org/guide/updating-in-place/) for more patterns.
 
-For more layout inspiration, check out the [Layout Gallery](/layouts).
-:::
+## Any other widget {#any-widget}
 
+Any [ipywidget](https://ipywidgets.readthedocs.io/en/latest/), including one built with [anywidget](https://anywidget.dev/), renders with the general-purpose `@render_widget` decorator.
+It has no accessors of its own, but `.read("name")` reactively reads any of the widget's traits (its synced attributes):
 
-## Shinylive
+```{shinylive-python}
+#| standalone: true
+#| components: [editor, viewer]
+#| layout: vertical
+#| viewerHeight: 200
 
-Examples on this page are powered by [shinylive](/get-started/shinylive.qmd), a tool for running Shiny apps in the browser (via [pyodide](https://pyodide.org/en/stable/)).
-Generally speaking, apps that use shinywidgets should work in shinylive as long as the widget and app code is supported by pyodide.
-The shinywidgets package itself comes pre-installed in shinylive, but you'll need to include any other dependencies [in the `requirements.txt` file](/get-started/shinylive.qmd#requiring-extra-packages-with-requirements.txt).
-
-
-## Examples
-
-For more shinywidgets examples, see the [`examples/` directory](https://github.com/posit-dev/py-shinywidgets/tree/main/examples) in the [shinywidgets repo](https://github.com/posit-dev/py-shinywidgets/). The [outputs](https://github.com/posit-dev/py-shinywidgets/tree/main/examples/outputs) example is a particularly useful example to see an overview of available widgets.
-
-
-## Troubleshooting
-
-If after [installing](#installation) `shinywidgets`, you have trouble rendering widgets,
-first try running this "hello world" ipywidgets [example](https://github.com/posit-dev/py-shinywidgets/blob/main/examples/ipywidgets/app.py).
-If that doesn't work, it could be that you have an unsupported version of a dependency like `ipywidgets` or `shiny`.
-
-If you can run the "hello world" example, but other widgets don't work, first
-check that the extension is properly configured with `jupyter nbextension list`.
-If the extension is properly configured, and still isn't working, here are some possible reasons why:
-
-1. The widget requires initialization code to work in a notebook environment.
-  * In this case, `shinywidgets` probably won't work without providing the equivalent setup information to Shiny. A known case of this is bokeh, shinywidgets' `@render_bokeh` decorator handles through inclusion of additional HTML [dependencies](https://github.com/posit-dev/py-shinywidgets/blob/9ea804c3/shinywidgets/_render_widget.py#L38-L42).
-2. Not all widgets are compatible with ipywidgets!
-  * Some web-based widgets in Python aren't compatible with the ipywidgets framework, but do provide a `repr_html` method for getting the HTML representation (e.g., [folium](https://python-visualization.github.io/folium/latest/)). It may be possible to display these widgets using Shiny's [`@render.ui`](../api/core/render.ui.qmd) decorator, but be aware that, you may not be able to do things mentioned in this article with these widgets.
-3. The widget itself is broken.
-  * If you think this is the case, try running the code in a notebook to see if it works there. If it doesn't work in a notebook, then it's likely a problem with the widget itself (and the issue should be reported to the widget's maintainers).
-4. The widget is otherwise misconfigured (or your offline).
-  * `shinywidgets` tries its best to load widget dependencies from local files, but if it fails to do so, it will try to load them from a CDN. If you're offline, then the CDN won't work, and the widget will fail to load. If you're online, and the widget still fails to load, then please let us know by [opening an issue](https://github.com/posit-dev/py-shinywidgets/issues/new).
+from ipywidgets import IntSlider
+from shiny.express import render
+from shinywidgets import render_widget
 
 
-## For developers
+@render_widget
+def slider():
+    return IntSlider(value=7, min=0, max=10, description="Threshold")
 
-If you'd like to create your own ipywidget that works with shinywidgets, we highly recommend using the [anywidget](https://anywidget.dev/) framework to develop that ipywidget.
-However, if only care about Shiny integration, and not Jupyter, then you may want to consider using a [custom Shiny binding](custom-component-one-off.qmd) instead of shinywidgets.
-If you happen to already have an ipywidget implementation, and want to use/add a dedicated decorator for it, see how it's done [here](https://github.com/posit-dev/py-shinywidgets/blob/9ea804c3d/shinywidgets/_render_widget.py#L30-L48).
+
+@render.code
+def value():
+    return f"slider.read('value') = {slider.read('value')}"
+
+```
+
+See [Any widget](https://shinywidgets.org/guide/any-widget/) to learn more, including how to write your own widget.
+
+## Where to next
+
+These guides on shinywidgets.org go further:
+
+- [Your first widget app](https://shinywidgets.org/guide/first-app/): build up a render, react, and update-in-place app step by step.
+- [Linking widgets](https://shinywidgets.org/guide/linked-views/): make a lasso filter a table, or a click open a detail card.
+- [Large data & performance](https://shinywidgets.org/guide/performance/): keep apps fast with millions of rows.
+- [AI-assisted exploration](https://shinywidgets.org/guide/ai-exploration/): let an LLM read and change your widgets.
+- [Layout & theming](https://shinywidgets.org/guide/layout-and-theming/), [Shiny Core & modules](https://shinywidgets.org/guide/core-and-modules/), [Deployment](https://shinywidgets.org/guide/deployment/), and [Troubleshooting](https://shinywidgets.org/guide/troubleshooting/).

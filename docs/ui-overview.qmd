@@ -145,7 +145,7 @@ Some outputs provide access to their client-side state as input values. For exam
 
 * [`@render.plot`](https://shiny.posit.co/py/components/outputs/plot-matplotlib.html) provides access to hover, click, and drag events.
 * [`@render.data_frame`](https://shiny.posit.co/py/components/outputs/data-grid.html) provides access to selected rows and more.
-* `{shinywidgets}`'s [`@render_widget()`](jupyter-widgets.qmd) provides access to the ipywidget traits.
+* [shinywidgets](jupyter-widgets.qmd#react) decorators like `@render_plotly` provide clicks, selections, map views, and more as reactive accessors.
 :::
 
 ### Layouts
