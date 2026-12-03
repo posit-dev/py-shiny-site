@@ -71,6 +71,11 @@
       href: https://skaltman-outliers-app-db-python.share.connect.posit.cloud/
       code: https://github.com/skaltman/outliers-app-db-python
       thumbnail: identify-outliers.jpg
+    - title: pymyIO chart gallery
+      description: null
+      href: https://pymyio.morton-analytics.com/
+      code: https://github.com/mortonanalytics/pymyIO/blob/main/app/app.py
+      thumbnail: pymyio-gallery.jpg
     # - title: Shinywidgets output examples
     #   description: null
     #   href: ./shinywidgets-outputs.qmd
