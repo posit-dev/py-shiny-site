@@ -1,65 +1,46 @@
 import plotly.express as px
-import plotly.graph_objects as go
-from plotly.callbacks import Points
-import plotly.express as px
 from palmerpenguins import load_penguins
-from shiny import App, ui, render, reactive
-from shinywidgets import output_widget, render_widget  
+from shiny import App, render, ui
+from shinywidgets import output_widget, render_plotly
 
-penguins = load_penguins()
+penguins = load_penguins().dropna().reset_index(drop=True)
 
 app_ui = ui.page_fluid(
-    output_widget("plot"),  
-    "Click info",
+    output_widget("plot"),
+    "Clicked point",
     ui.output_code("click_info"),
-    "Hover info",
-    ui.output_code("hover_info"),   
-    "Selection info (use box or lasso select)",
-    ui.output_code("selection_info")
+    "Selected penguins (drag to select)",
+    ui.output_data_frame("selected"),
 )
 
 
 def server(input, output, session):
-
-    click_reactive = reactive.value() # <<
-    hover_reactive = reactive.value() # <<
-    selection_reactive = reactive.value() # <<
-    
-    @render_widget  # <<
-    def plot():  # <<
+    @render_plotly(listen_to=["selected_rows"])  # <<
+    def plot():
         fig = px.scatter(
-            data_frame=penguins, x="body_mass_g", y="bill_length_mm"
-        ).update_layout(
-            yaxis_title="Bill Length (mm)",
-            xaxis_title="Body Mass (g)",
+            penguins,
+            x="body_mass_g",
+            y="bill_length_mm",
+            color="species",
+            custom_data=[penguins.index],  # <<
         )
-        w = go.FigureWidget(fig.data, fig.layout) # <<
-        w.data[0].on_click(on_point_click) # <<
-        w.data[0].on_hover(on_point_hover) # <<
-        w.data[0].on_selection(on_point_selection) # <<
-        return w # <<
-
-    
-    def on_point_click(trace, points, state): # <<
-        click_reactive.set(points) # <<
-
-    def on_point_hover(trace, points, state): # <<
-        hover_reactive.set(points) # <<
-
-    def on_point_selection(trace, points, state): # <<
-        selection_reactive.set(points) # <<
+        return fig.update_layout(
+            dragmode="select",
+            xaxis_title="Body Mass (g)",
+            yaxis_title="Bill Length (mm)",
+        )
 
     @render.code
     def click_info():
-        return click_reactive.get()
+        point = plot.clicked()  # <<
+        if point is None:
+            return "Click a point to see its values."
+        x, y = point.iloc[0][["x", "y"]]
+        return f"Body mass: {x} g\nBill length: {y} mm"
 
-    @render.code
-    def hover_info():
-        return hover_reactive.get()
-
-    @render.code
-    def selection_info():
-        return selection_reactive.get()
+    @render.data_frame
+    def selected():
+        return plot.selected_rows(penguins)  # <<
 
 
 app = App(app_ui, server)
