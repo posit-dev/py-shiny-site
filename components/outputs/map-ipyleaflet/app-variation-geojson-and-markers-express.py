@@ -7,7 +7,7 @@ import random
 
 from ipyleaflet import GeoJSON, Map, Marker  # <<
 from shiny.express import ui
-from shinywidgets import render_widget  # <<
+from shinywidgets import render_ipyleaflet  # <<
 
 here = pathlib.Path(__file__)
 with open(here.parent / "europe_110.geo.json", "r") as f:
@@ -24,7 +24,7 @@ def random_color(feature):
 ui.h2("An ipyleaflet Map")
 
 
-@render_widget  # <<
+@render_ipyleaflet  # <<
 def map():
     map = Map(center=(50.6252978589571, 0.34580993652344), zoom=3)  # <<
 
