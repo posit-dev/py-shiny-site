@@ -218,7 +218,6 @@ That's often fine, but the user loses their place: a zoomed-in chart zooms back 
 To keep their place, change the widget that's already on screen.
 `map.widget` is the widget object itself, and setting one of its attributes, like `map.widget.center`, updates it in the browser.
 Do this in a `@reactive.effect` so it runs again when the input changes.
-It also sends far less data: recoloring the points of a Plotly chart this way sends about 36 KB, versus 5.5 MB to re-render it.
 
 Here, picking a city moves the map instead of rebuilding it:
 
