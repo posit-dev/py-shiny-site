@@ -218,6 +218,7 @@ That's often fine, but the user loses their place: a zoomed-in chart zooms back 
 To keep their place, change the widget that's already on screen.
 `map.widget` is the widget object itself, and setting one of its attributes, like `map.widget.center`, updates it in the browser.
 Do this in a `@reactive.effect` so it runs again when the input changes.
+It's often faster too, because only the change is sent to the browser, not the whole widget ([Updating in place](https://shinywidgets.org/guide/updating-in-place/) shows how much this saves).
 
 Here, picking a city moves the map instead of rebuilding it:
 
