@@ -161,6 +161,8 @@ Users can click, select, zoom, and pan widgets, and your app can respond the sam
 For example, `plot.clicked()` gives you the point the user last clicked, and `map.center()` gives you the map's current center.
 When the user clicks again or moves the map, anything that called them re-runs, just like with `input.x()`.
 shinywidgets calls these methods *reactive accessors*.
+Where possible, they have the same name across libraries, so `plot.selected()` works for Plotly, Altair, Bokeh, and more.
+The [accessor cheat sheet](https://shinywidgets.org/guide/reacting-to-widgets/cheatsheet.html) lists them all.
 
 Try lassoing some points in the plot below. The table shows the rows you selected:
 
@@ -216,6 +218,7 @@ That's often fine, but the user loses their place: a zoomed-in chart zooms back 
 To keep their place, change the widget that's already on screen.
 `map.widget` is the widget object itself, and setting one of its attributes, like `map.widget.center`, updates it in the browser.
 Do this in a `@reactive.effect` so it runs again when the input changes.
+It also sends far less data: recoloring the points of a Plotly chart this way sends about 36 KB, versus 5.5 MB to re-render it.
 
 Here, picking a city moves the map instead of rebuilding it:
 
@@ -286,6 +289,7 @@ def value():
 ```
 
 See [Any widget](https://shinywidgets.org/guide/any-widget/) to learn more.
+Most widgets work this way, and if you find one that doesn't, please [open an issue](https://github.com/posit-dev/py-shinywidgets/issues).
 
 ::: callout-note
 ### Not all Jupyter Widgets are ipywidgets
