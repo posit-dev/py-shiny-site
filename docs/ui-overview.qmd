@@ -133,7 +133,7 @@ See [this section of the component gallery](/components/#outputs) for an overvie
 :::
 
 ::: {.callout-tip}
-#### Jupyter Widgets as outputs
+#### Outputs from other libraries
 
 In the next article, [Output widgets](output-widgets.qmd), you'll learn how to bring interactive charts, maps, and more into your app.
 :::

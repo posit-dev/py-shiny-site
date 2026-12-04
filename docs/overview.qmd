@@ -60,7 +60,7 @@ Shiny includes many useful user interface (`ui`) components for creating inputs,
 
 Shiny makes it easy to create dynamic plots, tables, and other interactive widgets.
 All you need to do is apply a `@render` decorator to a function that returns a suitable object.
-Shiny includes a wide variety of these decorators in its `render` module, but Shiny [extensions](custom-component-one-off.qmd) like `shinywidgets` provide additional decorators for rendering other kinds of outputs, like [Jupyter Widgets](output-widgets.qmd).
+Shiny includes a wide variety of these decorators in its `render` module, but Shiny [extensions](custom-component-one-off.qmd) like `shinywidgets` provide additional decorators for rendering other kinds of outputs, like [interactive charts and maps](output-widgets.qmd).
 
 ::: {.panel-tabset .panel-pills}
 
