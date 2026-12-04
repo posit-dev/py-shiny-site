@@ -38,6 +38,10 @@ Here are some of them:
 To compare them by task, see [Choosing a widget](https://shinywidgets.org/guide/choosing-a-widget/).
 You can also use other widgets, or build your own (see [below](#beyond)).
 
+Shiny also comes with a few interactive outputs of its own, which don't need shinywidgets.
+A [data grid](/components/outputs/data-grid/index.qmd) (`@render.data_frame`) lets users sort, filter, select, and edit rows, and a [matplotlib](/components/outputs/plot-matplotlib/index.qmd) or [seaborn](/components/outputs/plot-seaborn/index.qmd) plot (`@render.plot`) can respond to clicks, hovers, and drags.
+See the [component gallery](/components/#outputs) for all of Shiny's outputs.
+
 ## Installation
 
 Install shinywidgets, and list the libraries you want in brackets so they get installed too.
