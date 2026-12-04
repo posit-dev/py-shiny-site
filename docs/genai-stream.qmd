@@ -284,7 +284,7 @@ parses and renders markdown strings, but also renders HTML content.
 ### Interactive content
 
 [Similar to `Chat()`](genai-chatbots.qmd#interactive-messages), `MarkdownStream()` supports interactive content, meaning that content can include Shiny UI elements like [inputs](../components/#inputs), [outputs](../components/#outputs), etc.
-This allows you to collect user input, display rich interactive output (e.g., [interactive charts and maps](output-widgets.qmd)), or provide additional context (e.g. [tooltips](../components/display-messages/tooltips/index.qmd)) from within the message stream.
+This allows you to collect user input, display rich interactive output (e.g., [charts and maps](output-widgets.qmd)), or provide additional context (e.g. [tooltips](../components/display-messages/tooltips/index.qmd)) from within the message stream.
 
 For a basic example, here's a startup message with an input field:
 
