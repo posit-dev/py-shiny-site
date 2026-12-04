@@ -228,7 +228,7 @@ palmerpenguins
 plotly
 ```
 
-##### Pydeck
+##### ipyleaflet
 
 ```{shinylive-python}
 #| standalone: true
@@ -236,46 +236,25 @@ plotly
 #| layout: vertical
 #| viewerHeight: 480
 
-import pydeck as pdk
-import shiny.express
-from shinywidgets import render_pydeck
+from ipyleaflet import Map
+from shiny.express import render
+from shinywidgets import render_ipyleaflet
 
-@render_pydeck
+@render_ipyleaflet
 def map():
-    UK_ACCIDENTS_DATA = "https://raw.githubusercontent.com/visgl/deck.gl-data/master/examples/3d-heatmap/heatmap-data.csv"
+    return Map(center=(48, 2), zoom=4)
 
-    layer = pdk.Layer(
-        "HexagonLayer",  # `type` positional argument is here
-        UK_ACCIDENTS_DATA,
-        get_position=["lng", "lat"],
-        auto_highlight=True,
-        elevation_scale=50,
-        pickable=True,
-        elevation_range=[0, 3000],
-        extruded=True,
-        coverage=1,
-    )
-
-    # Set the viewport location
-    view_state = pdk.ViewState(
-        longitude=-1.415,
-        latitude=52.2323,
-        zoom=6,
-        min_zoom=5,
-        max_zoom=15,
-        pitch=40.5,
-        bearing=-27.36,
-    )
-
-    # Combined all of it and render a viewport
-    return pdk.Deck(layers=[layer], initial_view_state=view_state)
+@render.code
+def view():
+    lat, lng = map.center()
+    return f"Pan or zoom the map. Center: {lat:.2f}, {lng:.2f}, zoom: {map.zoom():g}"
 ## file: requirements.txt
-pydeck==0.8.0
+ipyleaflet
 ```
 
 ##### Other
 
-shinywidgets has a render decorator for [dozens more libraries](https://shinywidgets.org/guide/choosing-a-widget/), like `@render_ipyleaflet`, `@render_itables`, and `@render_lonboard`.
+shinywidgets has a render decorator for [dozens more libraries](https://shinywidgets.org/guide/choosing-a-widget/), like `@render_pydeck`, `@render_itables`, and `@render_lonboard`.
 For any other [ipywidget](https://ipywidgets.readthedocs.io/en/latest/), use `@render_widget`.
 
 ```python
