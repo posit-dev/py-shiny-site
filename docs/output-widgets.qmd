@@ -296,8 +296,8 @@ There are two ways to do it, depending on where you want it to work:
 
 To learn more, these guides on shinywidgets.org are good next steps:
 
-- The guide for the library you're using, like [Plotly](https://shinywidgets.org/widgets/plotly/) or [ipyleaflet](https://shinywidgets.org/widgets/ipyleaflet/). See [What's available](#whats-available) for more.
 - [Your first widget app](https://shinywidgets.org/guide/first-app/): build a small app step by step.
+- The guide for the library you're using, like [Plotly](https://shinywidgets.org/widgets/plotly/) or [ipyleaflet](https://shinywidgets.org/widgets/ipyleaflet/). See [What's available](#whats-available) for more.
 - [Linking widgets](https://shinywidgets.org/guide/linked-views/): use a selection in one widget to filter another output.
 - [Large data & performance](https://shinywidgets.org/guide/performance/): keep apps fast with large datasets.
 - [AI-assisted exploration](https://shinywidgets.org/guide/ai-exploration/): let an LLM read and change your widgets.
