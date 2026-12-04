@@ -5,7 +5,7 @@ aliases:
   - jupyter-widgets.html
 ---
 
-Shiny can display interactive charts, maps, and more from popular Python libraries like Plotly, Altair, and ipyleaflet.
+While Shiny comes with a few [interactive outputs](/components/#outputs) of its own, it can also display interactive charts, maps, and more from popular Python libraries like Plotly, Altair, and ipyleaflet.
 Creating them works much like it does in a Jupyter notebook: build the figure or map with the library's usual code, return it from a function, and add a decorator.
 It then appears in your app and re-renders when the inputs it reads change.
 
@@ -38,7 +38,7 @@ Here are some of them:
 To compare them by task, see [Choosing a widget](https://shinywidgets.org/guide/choosing-a-widget/).
 You can also use other widgets, or build your own (see [below](#beyond)).
 
-Shiny also comes with a few interactive outputs of its own, which don't need shinywidgets.
+Shiny's own interactive outputs don't need shinywidgets.
 A [data grid](/components/outputs/data-grid/index.qmd) (`@render.data_frame`) lets users sort, filter, select, and edit rows, and a [matplotlib](/components/outputs/plot-matplotlib/index.qmd) or [seaborn](/components/outputs/plot-seaborn/index.qmd) plot (`@render.plot`) can respond to clicks, hovers, and drags.
 See the [component gallery](/components/#outputs) for all of Shiny's outputs.
 
