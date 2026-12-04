@@ -36,11 +36,9 @@ listing:
     dir: components/outputs/plot-plotly/
   contents:
   - title: Plot as input
-    description: Clicks, selections, zooms, and other interactions are available as
-      reactive accessors on the rendered plot. Here, `plot.clicked()` returns the
-      clicked point and `plot.selected_rows(penguins)` returns the rows of your data
-      under a box selection. Use them like any input to filter tables, perform calculations,
-      and so on.
+    description: Click a point, or drag to select several. `plot.clicked()` returns
+      the point you clicked, and `plot.selected_rows(penguins)` returns the rows under
+      the selection. You can use them like any input, for example to filter a table.
     apps:
     - title: Preview
       file: app-variation-plot-as-input-core.py
@@ -64,21 +62,22 @@ listing:
 ## Details
 
 [Plotly](https://plotly.com/python/) is an interactive graphics plotting library.
-To include a Plotly figure in your app, install [shinywidgets](https://shinywidgets.org/) with `uv pip install "shinywidgets[plotly]"`, then decorate a function that returns the figure with `@render_plotly`.
+To show a Plotly figure in your app, write a function that returns it and decorate it with `@render_plotly`.
+This decorator comes from [shinywidgets](https://shinywidgets.org/), which you can install with `uv pip install "shinywidgets[plotly]"`.
+If the function reads an input, the figure re-renders whenever that input changes.
 
-**Shiny Express:** The decorated function renders in place — its position in the script determines where the plot appears.
-
-**Shiny Core:** Add `shinywidgets.output_widget("id")` to your UI as a placeholder, then define the decorated function inside `server()` using the same name as `id`.
-
-If your function reads reactive values, such as inputs, the figure re-renders whenever they change.
+In Shiny Express, the plot appears wherever the function is in your script.
+In Shiny Core, put `output_widget("id")` in the UI, and give the decorated function in `server()` the same name as `id`.
 
 ### Plots as inputs
 
-Clicks, hovers, selections, zooms, and legend toggles are available as reactive accessors: methods on the rendered plot, like `plot.clicked()`, that you read the same way as `input.x()`.
-Some accessors, like `selected_rows()`, need to be requested with `listen_to=`, and `selected_rows()` also needs each point to carry its row index in `custom_data` (see the variation below).
+Your app can respond when users click, hover, select, or zoom the plot.
+Methods like `plot.clicked()` return what the user did, and you read them the same way as `input.x()`.
+Some of these, like `plot.selected_rows()`, are off by default. Turn them on with `listen_to=`.
+See the "Plot as input" variation below for an example.
 
-To learn more about every accessor, updating a figure without re-rendering it, and linking plots to other outputs, see the [plotly guide](https://shinywidgets.org/widgets/plotly/) on shinywidgets.org.
-For an overview of widgets in Shiny, see [Jupyter Widgets](/docs/jupyter-widgets.qmd).
+The [Plotly guide](https://shinywidgets.org/widgets/plotly/) on shinywidgets.org covers all of these, plus how to update a figure without re-rendering it.
+For an overview of widgets in Shiny, see [Output widgets](/docs/output-widgets.qmd).
 
 ## Variations
 

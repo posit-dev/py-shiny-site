@@ -60,7 +60,7 @@ Shiny includes many useful user interface (`ui`) components for creating inputs,
 
 Shiny makes it easy to create dynamic plots, tables, and other interactive widgets.
 All you need to do is apply a `@render` decorator to a function that returns a suitable object.
-Shiny includes a wide variety of these decorators in its `render` module, but Shiny [extensions](custom-component-one-off.qmd) like `shinywidgets` provide additional decorators for rendering other kinds of outputs, like [Jupyter Widgets](jupyter-widgets.qmd).
+Shiny includes a wide variety of these decorators in its `render` module, but Shiny [extensions](custom-component-one-off.qmd) like `shinywidgets` provide additional decorators for rendering other kinds of outputs, like [Jupyter Widgets](output-widgets.qmd).
 
 ::: {.panel-tabset .panel-pills}
 
@@ -127,8 +127,8 @@ palmerpenguins
 
 ##### Widgets
 
-The [shinywidgets](https://shinywidgets.org/) package brings dozens of popular widget libraries to Shiny, from charts and maps to 3D scenes and data explorers.
-See the [Jupyter Widgets article](jupyter-widgets.qmd) for the main ideas, and [shinywidgets.org](https://shinywidgets.org/) for an in-depth guide to each library.
+With the [shinywidgets](https://shinywidgets.org/) package, you can use interactive charts, maps, and more from dozens of popular Python libraries in your app.
+To learn how, see [Output widgets](output-widgets.qmd). For a guide to each library, see [shinywidgets.org](https://shinywidgets.org/).
 
 ::: {.panel-tabset .panel-pills}
 
@@ -275,8 +275,8 @@ pydeck==0.8.0
 
 ##### Other
 
-shinywidgets has a dedicated decorator for [dozens more libraries](https://shinywidgets.org/guide/choosing-a-widget/), like `@render_ipyleaflet`, `@render_itables`, and `@render_lonboard`.
-Any other [ipywidget](https://ipywidgets.readthedocs.io/en/latest/) renders with the general-purpose `@render_widget` decorator.
+shinywidgets has a render decorator for [dozens more libraries](https://shinywidgets.org/guide/choosing-a-widget/), like `@render_ipyleaflet`, `@render_itables`, and `@render_lonboard`.
+For any other [ipywidget](https://ipywidgets.readthedocs.io/en/latest/), use `@render_widget`.
 
 ```python
 import shiny.express

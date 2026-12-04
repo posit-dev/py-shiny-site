@@ -19,7 +19,7 @@ See the [gallery](/gallery), [layouts](/layouts), and [components](/components) 
 
 ## Basic dashboard
 
-Before we walk through a more sophisticated dashboard, consider this basic dashboard with a header (i.e., page title) and a sidebar layout. In the sidebar, there are a couple [inputs](/components/#inputs) for getting different views of the data, and in the main content area, is a [plotly output](jupyter-widgets.qmd). That output is also placed in a card to give it some depth and the ability to go full screen. The card isn't critical when there is only one output, but they come highly recommended when there are multiple outputs to display.
+Before we walk through a more sophisticated dashboard, consider this basic dashboard with a header (i.e., page title) and a sidebar layout. In the sidebar, there are a couple [inputs](/components/#inputs) for getting different views of the data, and in the main content area, is a [plotly output](output-widgets.qmd). That output is also placed in a card to give it some depth and the ability to go full screen. The card isn't critical when there is only one output, but they come highly recommended when there are multiple outputs to display.
 
 ```{shinylive-python}
 #| standalone: true
@@ -401,4 +401,4 @@ Otherwise, to keep learning more about some of the topics covered here, see the 
 
 - [User interfaces](ui-overview.qmd): Learn more about the Shiny's UI tooling.
 - [Reactivity](reactive-foundations.qmd): Learn how to manage code execution in response to user input.
-- [Jupyter Widgets](jupyter-widgets.qmd): Learn how all about Shiny's Jupyter Widgets integration.
+- [Output widgets](output-widgets.qmd): Learn how to use interactive charts, maps, and more from popular Python libraries.
