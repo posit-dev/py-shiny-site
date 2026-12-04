@@ -47,6 +47,15 @@ To run the examples on this page:
 uv pip install "shinywidgets[plotly,altair,ipyleaflet]" vega_datasets
 ```
 
+If you use a coding agent, shinywidgets also comes with an agent skill that teaches the agent its decorators, the accessors, and which library suits which task.
+To add it to your project, run this from the project where shinywidgets is installed:
+
+```bash
+uvx library-skills
+```
+
+See [Agent Skills](/get-started/agent-skills.qmd) for more options, like installing it for Claude Code.
+
 ## The basics
 
 There are three things to know about using widgets in Shiny: how to show one, how to react to what users do with it, and how to change it once it's on screen.
