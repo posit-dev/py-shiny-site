@@ -21,7 +21,7 @@ Because the widget stays in sync with Python, your app can also react to what us
 This article covers the main ideas so you can see what's possible and get started.
 :::
 
-## What's available
+## What's available {#whats-available}
 
 Each supported library has its own render decorator, like `@render_plotly` or `@render_altair`, and its own guide on shinywidgets.org.
 Here are some of them:
@@ -296,6 +296,7 @@ There are two ways to do it, depending on where you want it to work:
 
 To learn more, these guides on shinywidgets.org are good next steps:
 
+- The guide for the library you're using, like [Plotly](https://shinywidgets.org/widgets/plotly/) or [ipyleaflet](https://shinywidgets.org/widgets/ipyleaflet/). See [What's available](#whats-available) for more.
 - [Your first widget app](https://shinywidgets.org/guide/first-app/): build a small app step by step.
 - [Linking widgets](https://shinywidgets.org/guide/linked-views/): use a selection in one widget to filter another output.
 - [Large data & performance](https://shinywidgets.org/guide/performance/): keep apps fast with large datasets.
