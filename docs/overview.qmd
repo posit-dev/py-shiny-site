@@ -308,14 +308,14 @@ Shiny provides a full suite of [layout components](/layouts) which help with arr
 #| viewerHeight: 350
 import plotly.express as px
 from shiny.express import input, render, ui
-from shinywidgets import render_widget
+from shinywidgets import render_plotly
 
 ui.page_opts(title="Sidebar layout", fillable=True)
 
 with ui.sidebar():
     ui.input_select("var", "Select variable", choices=["total_bill", "tip"])
 
-@render_widget
+@render_plotly
 def hist():
     return px.histogram(px.data.tips(), input.var())
 
@@ -333,7 +333,7 @@ pandas
 
 import plotly.express as px
 from shiny.express import input, render, ui
-from shinywidgets import render_widget
+from shinywidgets import render_plotly
 
 ui.page_opts(title="Multi-page example", fillable=True)
 
@@ -341,7 +341,7 @@ with ui.sidebar():
     ui.input_select("var", "Select variable", choices=["total_bill", "tip"])
 
 with ui.nav_panel("Plot"):
-    @render_widget
+    @render_plotly
     def hist():
         return px.histogram(px.data.tips(), input.var())
 
@@ -364,7 +364,7 @@ pandas
 
 import plotly.express as px
 from shiny.express import input, render, ui
-from shinywidgets import render_widget
+from shinywidgets import render_plotly
 
 ui.page_opts(title="Multi-tab example", fillable=True)
 
@@ -373,7 +373,7 @@ with ui.sidebar():
 
 with ui.navset_card_underline(title="Penguins"):
     with ui.nav_panel("Plot"):
-        @render_widget
+        @render_plotly
         def hist():
             return px.histogram(px.data.tips(), input.var())
 
@@ -395,14 +395,14 @@ pandas
 #| viewerHeight: 350
 import plotly.express as px
 from shiny.express import input, render, ui
-from shinywidgets import render_widget
+from shinywidgets import render_plotly
 
 ui.page_opts(title="Multi-column example")
 
 ui.input_select("var", "Select variable", choices=["total_bill", "tip"])
 
 with ui.layout_columns(height="300px"):
-    @render_widget
+    @render_plotly
     def hist():
         return px.histogram(px.data.tips(), input.var())
 

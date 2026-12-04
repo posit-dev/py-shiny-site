@@ -34,10 +34,10 @@ Any other widget works too; see [Any other widget](#any-widget).
 ## Installation
 
 Install shinywidgets with an extra for each library you use.
-For example, the examples on this page need plotly, altair, and ipyleaflet:
+For example, the examples on this page need plotly, altair, and ipyleaflet (plus `vega_datasets` for the Altair example's data):
 
 ```bash
-uv pip install "shinywidgets[plotly,altair,ipyleaflet]"
+uv pip install "shinywidgets[plotly,altair,ipyleaflet]" vega_datasets
 ```
 
 ## Three ideas
@@ -135,13 +135,13 @@ ipyleaflet
 
 :::
 
-In Shiny Core, place `output_widget("id")` in the UI and define the decorated function in `server()`, just as you would with `ui.output_plot()` and `@render.plot`.
+In Shiny Core, place `output_widget("id")` in the UI and define the decorated function in `server()` with the same name as the `id`, just as you would with `ui.output_plot()` and `@render.plot`.
 
 ### React {#react}
 
 Widgets report what users do with them: a click, a lasso selection, a map pan.
 shinywidgets exposes each of these as a **reactive accessor**, a method on the rendered output that you call from a reactive context, the same way you'd call `input.x()`.
-For example, `plot.clicked()` returns the clicked point, `map.center()` returns a map's center, and `plot.selected_rows(df)` returns the rows of your data that the user selected.
+For example, `plot.clicked()` returns a data frame describing the clicked point, `map.center()` returns a map's center, and `plot.selected_rows(df)` returns the rows of your data that the user selected (each point carries its row index in `custom_data`, as below).
 
 Lasso some points in the plot below to fill the table:
 
@@ -187,10 +187,10 @@ Each library's guide lists its accessors, and [Reacting to widgets](https://shin
 
 ### Update in place {#update-in-place}
 
-When an input changes, re-rendering builds a new widget from scratch, which resets zoom, selections, and other state the user created, and can flicker.
+When an input that the render function reads changes, re-rendering builds a new widget from scratch, which resets zoom, selections, and other state the user created, and can flicker.
 To avoid that, change the live widget instead: the rendered widget object is available as `.widget`, and assigning to its attributes in a `@reactive.effect` updates the browser in place.
 
-Here, the map flies to each city instead of being rebuilt:
+Here, the map pans to each city instead of being rebuilt:
 
 ```{shinylive-python}
 #| standalone: true
@@ -206,7 +206,7 @@ from shinywidgets import render_ipyleaflet
 cities = {
     "London": (51.5074, -0.1278),
     "Paris": (48.8566, 2.3522),
-    "New York": (40.7128, -74.0060),
+    "Brussels": (50.8503, 4.3517),
 }
 
 ui.input_select("city", "City", choices=list(cities))

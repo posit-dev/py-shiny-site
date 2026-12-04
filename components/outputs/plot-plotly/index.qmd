@@ -75,9 +75,10 @@ If your function reads reactive values, such as inputs, the figure re-renders wh
 ### Plots as inputs
 
 Clicks, hovers, selections, zooms, and legend toggles are available as reactive accessors: methods on the rendered plot, like `plot.clicked()`, that you read the same way as `input.x()`.
-Some accessors, like `selected_rows()`, need to be requested with `listen_to=` (see the variation below).
+Some accessors, like `selected_rows()`, need to be requested with `listen_to=`, and `selected_rows()` also needs each point to carry its row index in `custom_data` (see the variation below).
 
 To learn more about every accessor, updating a figure without re-rendering it, and linking plots to other outputs, see the [plotly guide](https://shinywidgets.org/widgets/plotly/) on shinywidgets.org.
+For an overview of widgets in Shiny, see [Jupyter Widgets](/docs/jupyter-widgets.qmd).
 
 ## Variations
 

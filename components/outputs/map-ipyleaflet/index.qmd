@@ -94,6 +94,7 @@ If the function that returns the map reads an input, the whole map is rebuilt ea
 To change a map that's already on screen, modify `map.widget` (the live `Map` object) in a `@reactive.effect` instead, for example by setting `map.widget.center` or adding a layer.
 
 To learn more about markers, choropleths, drawing tools, and linking maps to other outputs, see the [ipyleaflet guide](https://shinywidgets.org/widgets/ipyleaflet/) on shinywidgets.org.
+For an overview of widgets in Shiny, see [Jupyter Widgets](/docs/jupyter-widgets.qmd).
 
 ## Variations
 
