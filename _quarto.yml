@@ -39,6 +39,7 @@ metadata-files:
   - api/core/_sidebar.yml
 
 filters:
+  - filters/definition-list.lua
   - shinylive
   - interlinks
 
