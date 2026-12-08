@@ -17,7 +17,7 @@ with ui.value_box(showcase=sw.output_widget("sparkline"), showcase_layout="botto
 
     with ui.hold():
 
-        @sw.render_widget
+        @sw.render_plotly
         def sparkline():
             economics = pd.read_csv(appdir / "economics.csv")
             fig = px.line(economics, x="date", y="psavert")
