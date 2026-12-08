@@ -60,7 +60,7 @@ Shiny includes many useful user interface (`ui`) components for creating inputs,
 
 Shiny makes it easy to create dynamic plots, tables, and other interactive widgets.
 All you need to do is apply a `@render` decorator to a function that returns a suitable object.
-Shiny includes a wide variety of these decorators in its `render` module, but Shiny [extensions](custom-component-one-off.qmd) like `shinywidgets` provide additional decorators for rendering other kinds of outputs, like [Plotly charts and ipyleaflet maps](output-widgets.qmd).
+Shiny includes a wide variety of these decorators in its `render` module, and extensions like [shinywidgets](output-widgets.qmd) add decorators for other kinds of outputs, like Plotly charts and ipyleaflet maps.
 
 ::: {.panel-tabset .panel-pills}
 
@@ -255,7 +255,7 @@ ipyleaflet
 ##### Other
 
 shinywidgets has a render decorator for [dozens more libraries](https://shinywidgets.org/guide/choosing-a-widget/), like `@render_pydeck`, `@render_itables`, and `@render_lonboard`.
-For any other [ipywidget](https://ipywidgets.readthedocs.io/en/latest/), use `@render_widget`.
+For any other widget built on [ipywidgets](https://ipywidgets.readthedocs.io/en/latest/) or [anywidget](https://anywidget.dev/), use `@render_widget`.
 
 ```python
 import shiny.express

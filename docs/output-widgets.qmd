@@ -299,11 +299,8 @@ def value():
 See [Any widget](https://shinywidgets.org/guide/any-widget/) to learn more.
 Most widgets work this way, and if you find one that doesn't, please [open an issue](https://github.com/posit-dev/py-shinywidgets/issues).
 
-::: callout-note
-### Not all Jupyter Widgets are ipywidgets
-
-Although the term "Jupyter Widgets" is often used to refer to ipywidgets, it's important to note that not all Jupyter Widgets are ipywidgets. For example, packages like [folium](https://python-visualization.github.io/folium/latest/) and [ipyvizzu](https://ipyvizzu.vizzuhq.com/latest/) aren't compatible with ipywidgets, but do provide a [`_repr_html_` method](https://ipython.readthedocs.io/en/stable/config/integrating.html#rich-display) for getting the HTML representation. It may be possible to display these widgets using Shiny's [`@render.ui`](../api/core/render.ui.qmd) decorator.
-:::
+Some libraries that display in notebooks, like [folium](https://python-visualization.github.io/folium/latest/), aren't widgets at all: they produce HTML through a [`_repr_html_()` method](https://ipython.readthedocs.io/en/stable/config/integrating.html#rich-display).
+You can often show these with Shiny's own [`@render.ui`](../api/express/express.render.ui.qmd), but your app can't react to what users do with them.
 
 ### Build your own {#build-your-own}
 
