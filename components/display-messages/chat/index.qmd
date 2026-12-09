@@ -56,7 +56,7 @@ Visit the article on [chatbots](/docs/genai-chatbots.qmd) to learn how to get `C
 That article also covers features of the `Chat()` component in more detail.
 
 <div class="text-center">
-  <a href="/docs/genai-chatbots.html" class="btn btn-primary">
+  <a href="../../../docs/genai-chatbots.html" class="btn btn-primary">
   Chatbots article
   <i class="bi bi-box-arrow-up-right ms-3"></i>
   </a>

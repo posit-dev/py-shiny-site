@@ -18,11 +18,10 @@ doesn't install for you:
 - [**uv**](https://docs.astral.sh/uv/getting-started/installation/) — the
   Python package/venv manager. `make` runs every Python tool through it; if uv
   isn't on your `PATH`, `make` stops immediately with the install link above.
-- [**Homebrew**](https://brew.sh) — used to install
-  [qvm](https://github.com/dpastoor/qvm), which pins the Quarto version.
 - `git`.
 
-The Python venv and Quarto itself are still installed by `make` on demand.
+The Python venv is created by `make` on demand. Quarto 2 (`q2`) comes from the
+`quarto2` package in `requirements.txt`, so `make deps` installs it.
 
 Running `make` by itself lists all targets.
 
@@ -30,25 +29,20 @@ Running `make` by itself lists all targets.
 
 | Command | What it does |
 |---|---|
-| `make serve` | Live preview. If `_build/` is missing it first runs a **parallel** full build (~7–10 min); after that, startup is instant and only pages you edit are re-rendered. |
-| `make serve-serial` | Live preview with a full **serial** initial render (~35 min). Use this after changing `_quarto.yml`, the SCSS theme, includes, or extensions — `make serve` intentionally skips the up-front full render, so site-wide config changes won't propagate to unedited pages there. |
-| `make site-parallel` | Full site build into `_build/` using local parallel shards (`SHARDS=6` by default). The honest full rebuild, several times faster than `make site` on multi-core machines. |
-| `make site` | Full serial site build (what CI's shards run under the hood; the reference for fidelity). |
+| `make serve` | Render the whole site with Quarto 2 (`q2`, about 30 s), serve it, and re-render the pages you edit. |
+| `make site` | Full site build into `_build/` (about 30 s). |
+| `make serve-fast` | Serve the existing `_build/` as is, without rendering. |
 | `make quartodoc` | Regenerate API reference qmds from the py-shiny submodule. Skips itself when nothing relevant changed (submodule commit, `_renderer.py`, quartodoc configs, `requirements.txt`). |
 | `make docs` | Rebuild component static previews and Shinylive links. |
 | `make clean` | Remove build outputs and render caches. |
 
-### How builds got fast (and what that means for you)
+### Notes on the build
 
 - The vendored shinylive Quarto extension is patched to memoize its subprocess
   calls in `.quarto/shinylive-cache/` (see the note in `CLAUDE.md` and
   `scripts/patches/shinylive-cache.patch`). **If you edit
   `_extensions/quarto-ext/shinylive/shinylive.lua`, regenerate the patch file**
   so `make quarto-extensions` can re-apply it after extension upgrades.
-- `scripts/ci-shard.py` / `scripts/ci-merge.py` split a full render into
-  balanced slices and merge the outputs; both CI and `make site-parallel` use
-  them. Known cosmetic limitation: the navbar section-highlight is missing on
-  a few dozen pages in sharded builds.
 
 ## Working in the virtualenv
 
@@ -113,13 +107,10 @@ re-port or retire it).
 
 ## CI and deployment
 
-- Every push to a PR builds the site on GitHub Actions: six parallel shard
-  jobs render slices of the site, a combine job merges them, then a deploy job publishes
-  a preview to Netlify (`pr-<N>--pyshiny.netlify.app`, ~12 minutes end to
-  end). Superseded runs are cancelled automatically.
+- Every push to a PR builds the site on GitHub Actions: one job renders the
+  whole site with `q2`, then a deploy job publishes a preview to Netlify
+  (`pr-<N>--pyshiny.netlify.app`). Superseded runs are cancelled automatically.
 - Commits to `main` deploy to production the same way.
-- Escape hatch: run the workflow manually (`workflow_dispatch`) with
-  `full_render = true` to build in a single unsharded job.
 - Two more workflows run on every PR, each covering one concern and reporting
   one required check:
   - **`test-apps`** — everything that boots an app in a browser: the

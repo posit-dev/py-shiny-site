@@ -17,14 +17,14 @@ Since you don't need to run your own server, you can have your Shiny app up and 
 
 Shiny cloud hosting may not be right for you if your app must run within your datacenter or virtual private cloud; please see the next option if that's the case.
 
-<a class="btn btn-outline-dark btn-sm mt-3 no-icon" href="deploy-cloud.qmd">Learn more</a>
+<a class="btn btn-outline-dark btn-sm mt-3 no-icon" href="deploy-cloud.html">Learn more</a>
 
 ## Self-hosted deployments
 
 If you prefer to run your own server, or you must run your apps inside your network or virtual private cloud, then a self-hosted (or on-premises) deployment may be right for you.
 Posit offers both open source (Shiny Server) and commercial/enterprise (Posit Connect) options for Shiny app hosting.
 
-<a class="btn btn-outline-dark btn-sm mt-3 no-icon" href="deploy-on-prem.qmd">Learn more</a>
+<a class="btn btn-outline-dark btn-sm mt-3 no-icon" href="deploy-on-prem.html">Learn more</a>
 
 ## Static hosting
 
@@ -32,7 +32,7 @@ Some Shiny apps can be converted into completely static web pages (HTML, CSS, an
 This is made possible by running the Shiny app's Python logic entirely inside of the browser, using the magic of WebAssembly.
 We call this mode ShinyLive, and it has great benefits for making hosting cheaper, simpler, and practically infinitely scalable.
 
-<a class="btn btn-outline-dark btn-sm mt-3 no-icon" href="shinylive.qmd">Learn more</a>
+<a class="btn btn-outline-dark btn-sm mt-3 no-icon" href="shinylive.html">Learn more</a>
 
 ## More resources
 

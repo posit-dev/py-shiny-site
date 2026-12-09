@@ -46,7 +46,7 @@ Elegant, efficient, and ready for production
   <div class="carousel-inner">
     <div class="carousel-item bg-white shadow p-3 active">
       <a href="templates/dashboard-tips">
-        <img src="/images/dashboard-tips.png" class="d-block" alt="A screenshot of the dashboard-tips template">
+        <img src="images/dashboard-tips.png" class="d-block" alt="A screenshot of the dashboard-tips template">
       </a>
       <div class="carousel-caption">
         <p>
@@ -56,7 +56,7 @@ Elegant, efficient, and ready for production
     </div>
     <div class="carousel-item bg-white shadow p-3">
       <a href="templates/querychat">
-        <img src="/images/querychat.png" class="d-block" alt="A screenshot of an AI app that enables data querying via natural language.">
+        <img src="images/querychat.png" class="d-block" alt="A screenshot of an AI app that enables data querying via natural language.">
       </a>
       <div class="carousel-caption">
         <p>
@@ -66,7 +66,7 @@ Elegant, efficient, and ready for production
     </div>
     <div class="carousel-item bg-white shadow p-3">
       <a href="https://gallery.shinyapps.io/template-map-distance/">
-        <img src="/images/map-dark.jpg" class="d-block" alt="A screenshot of an dashboard that includes an ipyleaflet map.">
+        <img src="images/map-dark.jpg" class="d-block" alt="A screenshot of an dashboard that includes an ipyleaflet map.">
       </a>
       <div class="carousel-caption">
         <p>
@@ -76,7 +76,7 @@ Elegant, efficient, and ready for production
     </div>
     <div class="carousel-item bg-white shadow p-3">
       <a href="https://gallery.shinyapps.io/superzip/">
-        <img src="/images/superzip.png" class="d-block" alt="A screenshot of an dashboard that includes an ipyleaflet map.">
+        <img src="images/superzip.png" class="d-block" alt="A screenshot of an dashboard that includes an ipyleaflet map.">
       </a>
       <div class="carousel-caption">
         <p>
@@ -85,7 +85,7 @@ Elegant, efficient, and ready for production
       </div>
     </div>
     <div class="carousel-item bg-white shadow p-3">
-      <a href="https://shinylive.io/py/app/#orbit-simulation"> <img src="/images/screen24.png" class="d-block" alt="Shiny Orbit Simulation App"></a>
+      <a href="https://shinylive.io/py/app/#orbit-simulation"> <img src="images/screen24.png" class="d-block" alt="Shiny Orbit Simulation App"></a>
       <div class="carousel-caption">
         <p>
           Combine the power of Python with reactivity to create sophisticated apps like this

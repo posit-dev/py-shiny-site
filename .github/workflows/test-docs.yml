@@ -28,7 +28,7 @@ jobs:
       # fail here rather than be silently left as-authored: unlike the build/setup
       # chain, which falls forward, CI requires the fields to be correct.
       - name: Regenerate relevant-functions fields
-        run: make docs-update-relevant-functions QUARTO_PATH=quarto RELEVANT_FUNCTIONS_STRICT=1
+        run: make docs-update-relevant-functions RELEVANT_FUNCTIONS_STRICT=1
 
       # If regenerating changed any tracked file, the committed fields are stale.
       - name: Verify relevant-functions are up to date

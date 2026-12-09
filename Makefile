@@ -9,8 +9,12 @@ PIP3 ?= pip3
 # recipes need no `activate` and CI needs no PATH/VIRTUAL_ENV export.
 UVRUN ?= uv run --no-project
 
-QUARTO_VERSION ?= 1.9.36
-QUARTO_PATH ?= ~/.local/share/qvm/versions/v${QUARTO_VERSION}/bin/quarto
+# Quarto 2 (`q2`) renders the site. It comes from the `quarto2` package in
+# requirements.txt, so `make deps` installs it into .venv.
+Q2 ?= $(UVRUN) q2
+# Quarto 1, used only by `make quarto-extensions` (`q2 add` has no
+# non-interactive mode yet). Any Quarto 1 on PATH will do.
+QUARTO_PATH ?= quarto
 
 # Any targets that depend on $(VENV) or $(PYBIN) will cause the venv to be
 # created using uv (much faster than standard venv). To run a tool inside it,
@@ -51,31 +55,15 @@ shinylive-assets: $(PYBIN)
 		sleep $$delay; \
 	done
 
-## Build website
+## Build website into _build/ (about 30 s after the first run)
 .PHONY: site
-site: $(PYBIN) install-quarto shinylive-assets
-	$(UVRUN) ${QUARTO_PATH} render
+site: $(PYBIN) shinylive-assets
+	$(Q2) render
 
-## Serve the site with live preview (parallel build first if _build is missing; re-renders only edited pages)
+## Render the site, serve it, and re-render the pages you edit
 .PHONY: serve
-serve: $(PYBIN) install-quarto shinylive-assets
-	@if [ ! -f _build/index.html ] || [ _quarto.yml -nt _build/index.html ]; then \
-		echo "🔵 _build/ is missing or older than _quarto.yml — running parallel build first"; \
-		$(MAKE) site-parallel; \
-	fi
-	$(UVRUN) ${QUARTO_PATH} preview --render none --port $${CONDUCTOR_PORT:-1414}
-
-## Serve with a full serial initial render (use after _quarto.yml/theme/extension changes)
-.PHONY: serve-serial
-serve-serial: $(PYBIN) install-quarto shinylive-assets
-	$(UVRUN) ${QUARTO_PATH} preview
-
-SHARDS ?= 6
-
-## Render the site in SHARDS local parallel jobs and merge into _build (faster than `site` on multi-core machines)
-.PHONY: site-parallel
-site-parallel: $(PYBIN) install-quarto
-	QUARTO_PATH="$(QUARTO_PATH)" SHARDS="$(SHARDS)" scripts/local-parallel-render.sh
+serve: $(PYBIN) shinylive-assets
+	$(Q2) preview --static --port $${CONDUCTOR_PORT:-1414}
 
 # Deliberately does NOT depend on $(PYBIN), and uses bare python3 rather than
 # $(UVRUN): the checker is stdlib-only, and site.yml's `page-links` job runs this
@@ -90,7 +78,7 @@ site-parallel: $(PYBIN) install-quarto
 # this starts failing on api/** after a submodule bump, suspect a promised anchor
 # with no heading to attach to -- `python3 scripts/api_anchors.py --dir _build`
 # reports how many it could not place.
-## Check the rendered site in _build for broken internal links and anchors (run `make site-parallel` first)
+## Check the rendered site in _build for broken internal links and anchors (run `make site` first)
 .PHONY: test-site-links
 test-site-links:
 	python3 scripts/site_links.py --dir _build --anchors --allow scripts/site-links-allow.txt
@@ -119,10 +107,10 @@ test-gallery-article: $(PYBIN)
 test-quarto2-filters: $(PYBIN) shinylive-assets
 	$(UVRUN) pytest scripts/test_quarto2_filters.py -n0
 
-## Serve existing _build without full re-render (fast preview; run `make site` or `make site-parallel` first)
+## Serve the existing _build/ as is, without rendering (run `make site` first)
 .PHONY: serve-fast
-serve-fast: $(PYBIN) install-quarto
-	$(UVRUN) ${QUARTO_PATH} preview --render none --port $${CONDUCTOR_PORT:-1414} --no-browser
+serve-fast:
+	python3 -m http.server $${CONDUCTOR_PORT:-1414} --directory _build
 
 ## Best-effort seed of heavy gitignored caches (_build, shinylive render cache) from a donor checkout
 .PHONY: seed-caches
@@ -139,37 +127,6 @@ check-uv:
 	}
 
 
-.PHONY: install-quarto
-install-quarto:
-	# In CI environments, assume quarto is pre-installed
-	@if [ "$(CI)" = "true" ]; then \
-		echo "🔍 CI environment detected, checking for quarto..."; \
-		if command -v quarto > /dev/null 2>&1; then \
-			echo "✓ quarto is available"; \
-		else \
-			echo "❌ Error: quarto is not available in CI environment" >&2; \
-			exit 1; \
-		fi; \
-	else \
-		echo "🔵 Installing quarto"; \
-		if ! command -v qvm > /dev/null 2>&1; then \
-			if command -v brew > /dev/null 2>&1; then \
-				echo "🔹 Installing qvm via Homebrew"; \
-				brew install dpastoor/tap/qvm; \
-			else \
-				echo "❌ Error: qvm is not installed. Please visit https://github.com/dpastoor/qvm/releases/ to install it." >&2; \
-				exit 1; \
-			fi; \
-		fi; \
-		qvm install v${QUARTO_VERSION}; \
-		echo "🔹 Updating .vscode/settings.json"; \
-		awk -v path="${QUARTO_PATH}" '/"quarto.path":/ {gsub(/"quarto.path": ".*"/, "\"quarto.path\": \"" path "\"")} 1' .vscode/settings.json > .vscode/settings.json.tmp && mv .vscode/settings.json.tmp .vscode/settings.json; \
-		echo "🔹 Updating .github/workflows/site.yml"; \
-		awk -v ver="${QUARTO_VERSION}" '/QUARTO_VERSION:/ {gsub(/QUARTO_VERSION: .*/, "QUARTO_VERSION: " ver)} 1' .github/workflows/site.yml > .github/workflows/site.yml.tmp && mv .github/workflows/site.yml.tmp .github/workflows/site.yml; \
-	fi
-
-$(QUARTO_PATH): install-quarto
-
 ## Update git submodules to commits referenced in this repository
 .PHONY: submodules
 submodules:
@@ -182,7 +139,7 @@ submodules-pull:
 	git submodule update --recursive --remote
 
 
-_extensions/quarto-ext/shinylive: install-quarto
+_extensions/quarto-ext/shinylive:
 	${QUARTO_PATH} add --no-prompt quarto-ext/shinylive
 	@# Order matters: the Quarto 2 patch is a diff against the cache-patched file,
 	@# so it being applied means both are.
@@ -199,9 +156,9 @@ _extensions/quarto-ext/shinylive: install-quarto
 			fi; \
 		done; \
 	fi
-_extensions/shafayetShafee/line-highlight: install-quarto
+_extensions/shafayetShafee/line-highlight:
 	${QUARTO_PATH} add --no-prompt shafayetShafee/line-highlight
-_extensions/machow/quartodoc: install-quarto
+_extensions/machow/quartodoc:
 	${QUARTO_PATH} add --no-prompt machow/quartodoc
 
 ## Update Quarto extensions
@@ -234,7 +191,7 @@ QUARTODOC_STAMP ?= .quartodoc-stamp
 
 ## Build qmd files for Shiny API docs (skips the body when inputs are unchanged)
 .PHONY: quartodoc
-quartodoc: $(PYBIN) deps install-quarto
+quartodoc: $(PYBIN) deps
 	@key="$$(scripts/quartodoc-stamp.sh)"; \
 	if [ -f $(QUARTODOC_STAMP) ] && [ "$$(cat $(QUARTODOC_STAMP))" = "$$key" ]; then \
 		echo "quartodoc up to date"; \

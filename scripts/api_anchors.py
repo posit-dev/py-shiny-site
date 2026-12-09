@@ -27,7 +27,8 @@ anchor to a location:
 ``own-heading``
     The sibling ``.qmd``'s first heading carries ``{ #path }`` but the HTML has
     no such id -- exactly the id Quarto swallowed. Goes on the title block,
-    which is what that heading became.
+    which is what that heading became (Quarto 1), or just before the page's
+    first ``<h1>`` when there is no title block (Quarto 2).
 ``primary-object``
     The inventory promises ``<page>#shiny.<page stem>``. Covers pages whose qmd
     has no id to read because the object is spread over the page rather than
@@ -62,6 +63,8 @@ from dataclasses import dataclass, field
 # makes.
 ID_RE = re.compile(r'\bid="([^"]+)"')
 TITLE_BLOCK_RE = re.compile(r'<header\s+id="title-block-header"[^>]*>')
+# Quarto 2 writes no title block: the first heading stays an <h1> in the body.
+FIRST_H1_RE = re.compile(r"<h1[\s>]")
 # quartodoc's heading anchor, e.g. `# App { #shiny.App }`.
 QMD_HEADING_ID_RE = re.compile(r"^#\s+\S.*?\{\s*#(\S+?)\s*\}\s*$")
 
@@ -153,8 +156,12 @@ def plan_anchors(
             continue
         if rule == "alias":
             offset = _alias_target(html, ids, fragment)
+        elif title_block is not None:
+            offset = title_block.end()
+        elif (first_h1 := FIRST_H1_RE.search(html)) is not None:
+            offset = first_h1.start()
         else:
-            offset = None if title_block is None else title_block.end()
+            offset = None
         if offset is None:
             unresolved.append(fragment)
         else:
