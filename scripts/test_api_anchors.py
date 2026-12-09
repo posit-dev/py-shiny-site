@@ -229,9 +229,28 @@ def test_pages_absent_from_a_shard_are_skipped(tree: Path) -> None:
     assert report.unresolved == []
 
 
-def test_page_without_a_title_block_is_reported(tree: Path) -> None:
-    """No title block means nowhere safe to put the page's own anchor."""
-    write_page(tree, "App", qmd="# App { #shiny.App }\n", html="<html><h1>App</h1></html>")
+def test_without_a_title_block_the_anchor_goes_before_the_first_h1(tree: Path) -> None:
+    """Quarto 2 keeps the first heading as an <h1> in the body, not a title block."""
+    page = write_page(
+        tree,
+        "Session",
+        qmd="# Session\n\nTools for managing user sessions.\n",
+        html=(
+            '<html><section id="session" class="section level1"><h1>Session</h1></section>'
+            '<section id="shiny.session.get_current_session"><h1>get</h1></section></html>'
+        ),
+    )
+    inventory = write_inventory(tree, ["api/core/Session.html#shiny.Session"])
+
+    report = run(tree, inventory)
+
+    assert '<span id="shiny.Session"></span><h1>Session</h1>' in page.read_text()
+    assert report.by_rule == {"primary-object": 1}
+
+
+def test_page_without_a_title_block_or_h1_is_reported(tree: Path) -> None:
+    """No title block and no <h1> means nowhere safe to put the page's own anchor."""
+    write_page(tree, "App", qmd="# App { #shiny.App }\n", html="<html><p>App</p></html>")
 
     report = run(tree)
 

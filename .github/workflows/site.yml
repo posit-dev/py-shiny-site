@@ -5,25 +5,19 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      full_render:
-        description: "Render the whole site in a single job (skip sharding)"
-        type: boolean
-        default: false
 
 concurrency:
   group: site-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # Renders the whole site with Quarto 2 (`q2`) in one job and uploads it as
+  # the `site` artifact, which `deploy` and `page-links` consume.
+  #
+  # Needs no secrets, so it succeeds on fork pull requests. This is the part of
+  # the pipeline that `done-site` really gates.
   build:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.full_render) && '[1]' || '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]') }}
-    env:
-      SHARD_COUNT: ${{ (github.event_name == 'workflow_dispatch' && inputs.full_render) && 1 || 10 }}
     steps:
       - uses: actions/checkout@v7
       - name: Restore shinylive render cache
@@ -39,10 +33,12 @@ jobs:
       # =====================================================
       # Install dependencies
       # =====================================================
-      # Sets up uv + Quarto (versions from the Makefile) + the py-shiny submodule.
+      # Sets up uv (version from the Makefile) + the py-shiny submodule.
       - name: Set up py-shiny-site
         uses: ./.github/internal/setup-py-shiny-site
 
+      # docs/comp-r-shiny.qmd has `{r}` cells (not evaluated), which go
+      # through knitr.
       - name: Install R
         uses: r-lib/actions/setup-r@v2
       - uses: r-lib/actions/setup-r-dependencies@v2
@@ -56,6 +52,7 @@ jobs:
       # =====================================================
       # Build
       # =====================================================
+      # Also installs q2, from the `quarto2` package in requirements.txt.
       - name: Install python dependencies
         run: make deps
 
@@ -66,15 +63,12 @@ jobs:
       - name: Set up shinylive web assets
         uses: ./.github/internal/setup-shinylive-assets
 
-      - name: Build shard ${{ matrix.shard }}/${{ env.SHARD_COUNT }}
-        run: |
-          make quartodoc docs QUARTO_PATH=quarto
-          python3 scripts/ci-shard.py --shard ${{ matrix.shard }} --count ${{ env.SHARD_COUNT }}
-          make site QUARTO_PATH=quarto
+      - name: Build site
+        run: make quartodoc docs site
 
       - uses: actions/upload-artifact@v7
         with:
-          name: site-shard-${{ matrix.shard }}
+          name: site
           path: _build/
           include-hidden-files: true
           retention-days: 1
@@ -86,42 +80,9 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .quarto/shinylive-cache
-          key: shinylive-cache-${{ hashFiles('requirements.txt') }}-${{ github.run_id }}-${{ matrix.shard }}
+          key: shinylive-cache-${{ hashFiles('requirements.txt') }}-${{ github.run_id }}
 
-  # Merges the shard artifacts into the whole site and republishes it as a single
-  # artifact.
-  #
-  # Split out of `deploy` so the merged site has one producer and two independent
-  # consumers (`deploy` and `page-links`). A broken link then fails on its own
-  # check rather than from inside the publish job, the two run in parallel, and
-  # `site-merged` is downloadable from the run -- which is the artifact you want
-  # when diagnosing a shard-merge problem without reproducing a full build
-  # locally. Cheap: the shard download measures ~11s and the merge ~4s.
-  #
-  # Needs no secrets, so it succeeds on fork pull requests. This is the part of
-  # the pipeline that `done-site` really gates.
-  #
-  # No `if: always()` here on purpose -- a failing shard *should* skip this
-  # rather than publish a partial site. `done-site` treats that skip as a failure.
-  combine:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: site-shard-*
-          path: _shards/
-      - name: Merge shards
-        run: python3 scripts/ci-merge.py --shards _shards --out _build
-      - uses: actions/upload-artifact@v7
-        with:
-          name: site-merged
-          path: _build/
-          include-hidden-files: true
-          retention-days: 1
-
-  # Publishes the merged site to Netlify. Nothing but publishing lives here.
+  # Publishes the site to Netlify. Nothing but publishing lives here.
   #
   # `done-site` gates on this job, so every step must be able to succeed on a
   # pull request from a fork -- otherwise outside contributions could never
@@ -129,7 +90,7 @@ jobs:
   # so the publishing steps below are skipped there (see PR #420, which failed
   # with HTTP 403 before this guard existed).
   deploy:
-    needs: combine
+    needs: build
     runs-on: ubuntu-latest
     env:
       IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
@@ -137,7 +98,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: site-merged
+          name: site
           path: _build/
 
       # =====================================================
@@ -204,9 +165,9 @@ jobs:
   # Checks the rendered site for broken internal links.
   #
   # Lives in this workflow, not test-docs.yml, because the checker needs a
-  # *rendered* site and `combine` is what produces one. Re-rendering it in
+  # *rendered* site and `build` is what produces one. Re-rendering it in
   # another workflow would double the most expensive job in CI for a check that
-  # takes seconds; reading `site-merged` across workflows would mean correlating
+  # takes seconds; reading the `site` artifact across workflows would mean correlating
   # runs through the API off `workflow_run`.
   #
   # A sibling of `deploy` rather than a step inside it, so a broken link does not
@@ -217,20 +178,20 @@ jobs:
   # dependency-free and stdlib-only for exactly this reason, so no uv/venv setup
   # is needed here.
   page-links:
-    needs: combine
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: site-merged
+          name: site
           path: _build/
       - name: Check internal links
         run: make test-site-links
 
   done-site:
     if: always()
-    needs: [build, combine, deploy, page-links]
+    needs: [build, deploy, page-links]
     uses: ./.github/workflows/_done.yml
     with:
       results: ${{ toJSON(needs.*.result) }}

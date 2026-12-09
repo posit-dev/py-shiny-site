@@ -1,42 +1,49 @@
+quarto-required: "^2"
+
 project:
   type: website
   preview:
     port: 1414
   output-dir: _build
+  # Quarto 2 reads these as globs: a bare folder name matches nothing, and `*`
+  # stays within one folder (use `**/`). Files and folders starting with `_`
+  # never render.
   render:
     # List index.qmd first so that / redirects to it instead of components.html.
-    - /index.qmd
-    - /*.qmd
-    - components
-    - inputs
-    - outputs
-    - display-messages
-    - layouts
-    - docs
-    - development
-    - gallery
-    - api/express
-    - api/core
-    - api/testing
-    - templates
-    - get-started
+    - index.qmd
+    - "components/**/*.qmd"
+    - "layouts/**/*.qmd"
+    - "docs/**/*.qmd"
+    - "gallery/**/*.qmd"
+    - "api/express/**/*.qmd"
+    - "api/core/**/*.qmd"
+    - "api/testing/**/*.qmd"
+    - "templates/**/*.qmd"
+    - "get-started/**/*.qmd"
   resources:
-    - /pypi/**
-    - /robots.txt
-    - /_redirects
+    - robots.txt
+    - _redirects
     - objects.json
-    - "*.png"
-    - "*.gif"
-    - "*.jpg"
-    - "*.svg"
-    - /components/*/*/thumbnail.png
-    - /components/*/*/preview.gif
+    # Images used only from raw HTML; Quarto 2 copies only the files that
+    # markdown links to.
+    - images/
+    - "**/*.png"
+    - "**/*.gif"
+    - "**/*.jpg"
+    - "**/*.svg"
   post-render:
     - scripts/post-render.py
 
 metadata-files:
   - api/express/_sidebar.yml
   - api/core/_sidebar.yml
+
+# The `{shinylive-python}` code blocks are for the shinylive filter, not for an
+# engine. Without this, the Jupyter engine takes every language that no other
+# engine claims, and each page with a Shinylive app starts a kernel.
+engines:
+  - jupyter:
+      claims: [python]
 
 filters:
   - shinylive
@@ -119,7 +126,9 @@ website:
         aria-label: Shiny for Python Github
 
   page-footer:
-    left: 'Proudly supported by <a href="https://www.posit.co/" class="no-icon"><img src="/images/posit-logo-black.svg" alt="Posit" width="80" style="padding-left: 3px;vertical-align:text-top;"></a>'
+    # Markdown, not raw HTML: Quarto 2 makes the image path page-relative only
+    # in markdown, and the site is served under /py/.
+    left: 'Proudly supported by [![Posit](/images/posit-logo-black.svg){width=80 style="padding-left: 3px;vertical-align:text-top;"}](https://www.posit.co/){.no-icon}'
     right:
       - icon: discord
         href: https://discord.gg/yMGCamUMnS

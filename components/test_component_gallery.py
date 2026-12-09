@@ -152,8 +152,9 @@ appPreview:
     (component / "thumbnail.png").write_bytes(b"poster")
     (component / "preview.gif").write_bytes(b"animation")
 
+    # The site renders with Quarto 2 (`q2`, from the `quarto2` package).
     subprocess.run(
-        ["quarto", "render", "index.qmd"],
+        ["q2", "render", "index.qmd"],
         cwd=tmp_path,
         check=True,
     )

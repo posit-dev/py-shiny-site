@@ -43,8 +43,8 @@ INERT_RE = re.compile(r"<pre\b.*?</pre>|<code\b.*?</code>|<script\b.*?</script>"
 EXTERNAL_RE = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
 TEMPLATE_RE = re.compile(r"[<$]%?[={]|\{\{")
 
-# Content-hashed asset paths differ between shard outputs; the merge step owns
-# reconciling them, and a stale local render trips over them constantly.
+# Content-hashed asset paths go stale in an old local render and trip the
+# check constantly; Quarto writes them itself.
 SKIP_PATH_RE = re.compile(r"(^|/)site_libs/")
 
 ANCHOR_ID_RE = re.compile(r'\bid="([^"]+)"')
@@ -137,8 +137,8 @@ def check(root: str, check_anchors: bool) -> tuple[list[Finding], int]:
                 if not path:
                     continue
 
-                # A .qmd href in rendered output means Quarto (or the shard
-                # merge) failed to rewrite it: the reader gets served source.
+                # A .qmd href in rendered output means Quarto failed to
+                # rewrite it: the reader gets served source.
                 if path.endswith(".qmd"):
                     findings.append(Finding("unrewritten-qmd", value, rel_page))
                     continue

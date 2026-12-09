@@ -10,5 +10,5 @@ default = true
 icon = "globe"
 
 [scripts.run.build]
-command = "make site-parallel"
+command = "make site"
 icon = "rocket"

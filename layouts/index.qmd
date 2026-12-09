@@ -55,7 +55,7 @@ Fill these layouts with [Shiny Components](/components/index.qmd) to make your a
 
 <h2 class="mt-4">
   <a href="navbars" class="dark text-decoration-none">
-    <img alt="" src="/images/navbars-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Navbars
+    <img alt="" src="../images/navbars-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Navbars
   </a>
 </h2>
 
@@ -78,7 +78,7 @@ A navbar adds a navigation bar to your app, allowing users to easily navigate yo
 </div>
 </div>
 <div class="component-list-card layout-list-card">
-<p class="layout-list-image my-0"><img alt="" src="/images/navbar-top.png"></p>
+<p class="layout-list-image my-0"><img alt="" src="../images/navbar-top.png"></p>
 </div>
 </a>
 </div>
@@ -96,7 +96,7 @@ A navbar adds a navigation bar to your app, allowing users to easily navigate yo
 </div>
 </div>
 <div class="component-list-card layout-list-card">
-<p class="layout-list-image my-0"><img alt="" src="/images/navbar-bottom.png" ></p>
+<p class="layout-list-image my-0"><img alt="" src="../images/navbar-bottom.png" ></p>
 </div>
 </a>
 </div>
@@ -117,7 +117,7 @@ A navbar adds a navigation bar to your app, allowing users to easily navigate yo
 
 <h2 class="mt-4">
   <a href="sidebars" class="dark text-decoration-none">
-    <img alt="" src="/images/sidebars-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Sidebars
+    <img alt="" src="../images/sidebars-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Sidebars
   </a>
 </h2>
 
@@ -143,7 +143,7 @@ A sidebar layout creates a sidebar, typically used for inputs, and a large main 
 </div>
 </div>
 <div class="component-list-card layout-list-card">
-<p class="layout-list-image my-0"><img alt="" src="/images/sidebar-left.png" class="h-100 w-100"></p>
+<p class="layout-list-image my-0"><img alt="" src="../images/sidebar-left.png" class="h-100 w-100"></p>
 </div>
 </a>
 </div>
@@ -161,7 +161,7 @@ A sidebar layout creates a sidebar, typically used for inputs, and a large main 
 </div>
 </div>
 <div class="component-list-card layout-list-card">
-<p class="layout-list-image my-0"><img alt="" src="/images/sidebar-right.png" class="h-100 w-100"></p>
+<p class="layout-list-image my-0"><img alt="" src="../images/sidebar-right.png" class="h-100 w-100"></p>
 </div>
 </a>
 </div>
@@ -178,7 +178,7 @@ A sidebar layout creates a sidebar, typically used for inputs, and a large main 
 </div>
 </div>
 <div class="component-list-card layout-list-card">
-<p class="layout-list-image my-0"><img alt="" src="/images/sidebar-left-card.png" class="h-100 w-100"></p>
+<p class="layout-list-image my-0"><img alt="" src="../images/sidebar-left-card.png" class="h-100 w-100"></p>
 </div>
 </a>
 </div>
@@ -195,7 +195,7 @@ A sidebar layout creates a sidebar, typically used for inputs, and a large main 
 </div>
 </div>
 <div class="component-list-card layout-list-card">
-<p class="layout-list-image my-0"><img alt="" src="/images/sidebar-collapsed.png" class="h-100 w-100"></p>
+<p class="layout-list-image my-0"><img alt="" src="../images/sidebar-collapsed.png" class="h-100 w-100"></p>
 </div>
 </a>
 </div>
@@ -214,7 +214,7 @@ A sidebar layout creates a sidebar, typically used for inputs, and a large main 
 
 <h2 class="mt-4">
   <a href="tabs" class="dark text-decoration-none">
-    <img alt="" src="/images/tabs-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Tabs
+    <img alt="" src="../images/tabs-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Tabs
   </a>
 </h2>
 
@@ -240,7 +240,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/tabset-pill.png" class="h-100 w-100">
+  <img alt="" src="../images/tabset-pill.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -259,7 +259,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/tabset-pill-list.png" class="h-100 w-100">
+  <img alt="" src="../images/tabset-pill-list.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -278,7 +278,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/tabset-tab.png" class="h-100 w-100">
+  <img alt="" src="../images/tabset-tab.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -298,7 +298,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/tabset-tab-card.png" class="h-100 w-100">
+  <img alt="" src="../images/tabset-tab-card.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -318,7 +318,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/tabset-pill-card.png" class="h-100 w-100">
+  <img alt="" src="../images/tabset-pill-card.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -337,7 +337,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/accordion.png" class="h-100 w-100">
+  <img alt="" src="../images/accordion.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -355,7 +355,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 
 <h2 class="mt-4">
   <a href="panels-cards" class="dark text-decoration-none">
-    <img alt="" src="/images/cards-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Cards & Panels
+    <img alt="" src="../images/cards-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Cards & Panels
   </a>
 </h2>
 
@@ -380,7 +380,7 @@ Use cards and panels to define areas of related content.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0"><a class="component-list-header-text" href="panels-cards/#multiple-cards">
-  <img alt="" src="/images/two-cards.png" class="h-100 w-100">
+  <img alt="" src="../images/two-cards.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -399,7 +399,7 @@ Use cards and panels to define areas of related content.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/drag.png" class="h-100 w-100">
+  <img alt="" src="../images/drag.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -418,7 +418,7 @@ Use cards and panels to define areas of related content.
 
 <h2 class="mt-4">
   <a href="arrange" class="dark text-decoration-none">
-    <img alt="" src="/images/arrange-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Arrange Elements
+    <img alt="" src="../images/arrange-blue.svg" class="me-2" style="height: 34px;margin-bottom:7px;">Arrange Elements
   </a>
 </h2>
 
@@ -445,7 +445,7 @@ Use rows and columns to create your own layout for every device size.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/grid-layout.png" class="h-100 w-100">
+  <img alt="" src="../images/grid-layout.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -465,7 +465,7 @@ Use rows and columns to create your own layout for every device size.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/column-nesting.png" class="h-100 w-100">
+  <img alt="" src="../images/column-nesting.png" class="h-100 w-100">
 </p>
 </div>
 </a>
@@ -484,7 +484,7 @@ Use rows and columns to create your own layout for every device size.
 </div>
 <div class="component-list-card layout-list-card">
 <p class="layout-list-image my-0">
-  <img alt="" src="/images/controlling.png" class="h-100 w-100">
+  <img alt="" src="../images/controlling.png" class="h-100 w-100">
 </p>
 </div>
 </a>
