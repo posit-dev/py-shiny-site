@@ -1,7 +1,7 @@
 import plotly.express as px
 from palmerpenguins import load_penguins
 from shiny import App, ui
-from shinywidgets import output_widget, render_widget  # <<
+from shinywidgets import output_widget, render_plotly  # <<
 
 penguins = load_penguins()
 
@@ -12,7 +12,7 @@ app_ui = ui.page_fluid(
 
 
 def server(input, output, session):
-    @render_widget  # <<
+    @render_plotly  # <<
     def plot():  # <<
         scatterplot = px.histogram(
             data_frame=penguins,

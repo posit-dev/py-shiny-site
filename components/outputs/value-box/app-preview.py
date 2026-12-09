@@ -21,7 +21,7 @@ app_ui = ui.page_fillable(
 
 def server(input, output, session):
     @output
-    @sw.render_widget
+    @sw.render_plotly
     def sparkline():
         economics = pd.read_csv(appdir / 'economics.csv')
         fig = px.line(economics, x='date', y='psavert')

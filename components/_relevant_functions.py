@@ -38,7 +38,8 @@ class TitleResolutionError(Exception):
 
 # External packages with no page in this site's api/ tree.
 _EXTERNAL = {
-    "@shinywidgets.render_widget()",
+    "@shinywidgets.render_ipyleaflet()",
+    "@shinywidgets.render_plotly()",
     "shinywidgets.output_widget",
     "great_tables.shiny.output_gt",
     "great_tables.shiny.render_gt",

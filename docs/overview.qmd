@@ -60,7 +60,7 @@ Shiny includes many useful user interface (`ui`) components for creating inputs,
 
 Shiny makes it easy to create dynamic plots, tables, and other interactive widgets.
 All you need to do is apply a `@render` decorator to a function that returns a suitable object.
-Shiny includes a wide variety of these decorators in its `render` module, but Shiny [extensions](custom-component-one-off.qmd) like `shinywidgets` provide additional decorators for rendering other kinds of outputs, like [Jupyter Widgets](jupyter-widgets.qmd).
+Shiny includes a wide variety of these decorators in its `render` module, and extensions like [shinywidgets](output-widgets.qmd) add decorators for other kinds of outputs, like Plotly charts and ipyleaflet maps.
 
 ::: {.panel-tabset .panel-pills}
 
@@ -127,7 +127,8 @@ palmerpenguins
 
 ##### Widgets
 
-See the [Jupyter Widgets article](jupyter-widgets.qmd) for more information on rendering Jupyter Widgets in Shiny.
+With the [shinywidgets](https://shinywidgets.org/) package, you can use interactive charts, maps, and more from dozens of popular Python libraries in your app.
+To learn how, see [Output widgets](output-widgets.qmd). For a guide to each library, see [shinywidgets.org](https://shinywidgets.org/).
 
 ::: {.panel-tabset .panel-pills}
 
@@ -227,7 +228,7 @@ palmerpenguins
 plotly
 ```
 
-##### Pydeck
+##### ipyleaflet
 
 ```{shinylive-python}
 #| standalone: true
@@ -235,47 +236,26 @@ plotly
 #| layout: vertical
 #| viewerHeight: 480
 
-import pydeck as pdk
-import shiny.express
-from shinywidgets import render_pydeck
+from ipyleaflet import Map
+from shiny.express import render
+from shinywidgets import render_ipyleaflet
 
-@render_pydeck
+@render_ipyleaflet
 def map():
-    UK_ACCIDENTS_DATA = "https://raw.githubusercontent.com/visgl/deck.gl-data/master/examples/3d-heatmap/heatmap-data.csv"
+    return Map(center=(48, 2), zoom=4)
 
-    layer = pdk.Layer(
-        "HexagonLayer",  # `type` positional argument is here
-        UK_ACCIDENTS_DATA,
-        get_position=["lng", "lat"],
-        auto_highlight=True,
-        elevation_scale=50,
-        pickable=True,
-        elevation_range=[0, 3000],
-        extruded=True,
-        coverage=1,
-    )
-
-    # Set the viewport location
-    view_state = pdk.ViewState(
-        longitude=-1.415,
-        latitude=52.2323,
-        zoom=6,
-        min_zoom=5,
-        max_zoom=15,
-        pitch=40.5,
-        bearing=-27.36,
-    )
-
-    # Combined all of it and render a viewport
-    return pdk.Deck(layers=[layer], initial_view_state=view_state)
+@render.code
+def view():
+    lat, lng = map.center()
+    return f"Pan or zoom the map. Center: {lat:.2f}, {lng:.2f}, zoom: {map.zoom():g}"
 ## file: requirements.txt
-pydeck==0.8.0
+ipyleaflet
 ```
 
 ##### Other
 
-Many [other awesome Python packages](https://github.com/markusschanta/awesome-jupyter#visualization) provide widgets that are compatible with Shiny.
-In general, you can render them by applying the `@render_widget` decorator.
+shinywidgets has a render decorator for [dozens more libraries](https://shinywidgets.org/guide/choosing-a-widget/), like `@render_pydeck`, `@render_itables`, and `@render_lonboard`.
+For any other widget built on [ipywidgets](https://ipywidgets.readthedocs.io/en/latest/) or [anywidget](https://anywidget.dev/), use `@render_widget`.
 
 ```python
 import shiny.express
@@ -307,14 +287,14 @@ Shiny provides a full suite of [layout components](/layouts) which help with arr
 #| viewerHeight: 350
 import plotly.express as px
 from shiny.express import input, render, ui
-from shinywidgets import render_widget
+from shinywidgets import render_plotly
 
 ui.page_opts(title="Sidebar layout", fillable=True)
 
 with ui.sidebar():
     ui.input_select("var", "Select variable", choices=["total_bill", "tip"])
 
-@render_widget
+@render_plotly
 def hist():
     return px.histogram(px.data.tips(), input.var())
 
@@ -332,7 +312,7 @@ pandas
 
 import plotly.express as px
 from shiny.express import input, render, ui
-from shinywidgets import render_widget
+from shinywidgets import render_plotly
 
 ui.page_opts(title="Multi-page example", fillable=True)
 
@@ -340,7 +320,7 @@ with ui.sidebar():
     ui.input_select("var", "Select variable", choices=["total_bill", "tip"])
 
 with ui.nav_panel("Plot"):
-    @render_widget
+    @render_plotly
     def hist():
         return px.histogram(px.data.tips(), input.var())
 
@@ -363,7 +343,7 @@ pandas
 
 import plotly.express as px
 from shiny.express import input, render, ui
-from shinywidgets import render_widget
+from shinywidgets import render_plotly
 
 ui.page_opts(title="Multi-tab example", fillable=True)
 
@@ -372,7 +352,7 @@ with ui.sidebar():
 
 with ui.navset_card_underline(title="Penguins"):
     with ui.nav_panel("Plot"):
-        @render_widget
+        @render_plotly
         def hist():
             return px.histogram(px.data.tips(), input.var())
 
@@ -394,14 +374,14 @@ pandas
 #| viewerHeight: 350
 import plotly.express as px
 from shiny.express import input, render, ui
-from shinywidgets import render_widget
+from shinywidgets import render_plotly
 
 ui.page_opts(title="Multi-column example")
 
 ui.input_select("var", "Select variable", choices=["total_bill", "tip"])
 
 with ui.layout_columns(height="300px"):
-    @render_widget
+    @render_plotly
     def hist():
         return px.histogram(px.data.tips(), input.var())
 
