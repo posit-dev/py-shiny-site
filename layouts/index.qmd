@@ -48,7 +48,7 @@ Fill these layouts with [Shiny Components](/components/index.qmd) to make your a
 
 <!-- Begin List area -->
 :::::::: {.column-screen-inset .mx-auto style="max-width: 1300px;"}
-:::::: {.grid .list-section #navbars}
+:::::: {#navbars .grid .list-section}
 
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
@@ -109,7 +109,7 @@ A navbar adds a navigation bar to your app, allowing users to easily navigate yo
 ::::
 
 ::::::
-:::::: {.grid .list-section style="margin-top: -1px;" #sidebars}
+:::::: {#sidebars .grid .list-section style="margin-top: -1px;"}
 :::: {.g-col-xl-3 .g-col-12}
 
 ::: {.sticky-xl-top .pt-4}
@@ -207,7 +207,7 @@ A sidebar layout creates a sidebar, typically used for inputs, and a large main 
 ::::
 
 ::::::
-:::::: {.grid .list-section style="margin-top: -1px;" #tabs}
+:::::: {#tabs .grid .list-section style="margin-top: -1px;"}
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
 
@@ -349,7 +349,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 
 ::::::
 
-:::::: {.grid .list-section style="margin-top: -1px;" #panels}
+:::::: {#panels .grid .list-section style="margin-top: -1px;"}
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
 
@@ -412,7 +412,7 @@ Use cards and panels to define areas of related content.
 ::::::
 
 
-:::::: {.grid .list-section style="margin-top: -1px;" #elements}
+:::::: {#elements .grid .list-section style="margin-top: -1px;"}
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
 

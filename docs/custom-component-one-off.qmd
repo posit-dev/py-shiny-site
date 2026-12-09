@@ -4,12 +4,12 @@ title: "Custom JavaScript component"
 
 In this post, you will learn how to create a custom element and accompanying output binding in Shiny. This is useful if you want to create an output that is not currently in Shiny for your app.
 
-:::{.callout-note}
+::: {.callout-note}
 
 This post talks about making a one-off component for a given app. If you plan on reusing your component or distributing it for others to use, see the accompanying post on [making a custom component package.](custom-components-pkg.html)
 :::
 
-:::{.callout-warning}
+::: {.callout-warning}
 The code shown here is simplified to get the point across, but before you use it in your own app, you should make sure to add error handling and other features to make it robust.
 :::
 
@@ -32,7 +32,7 @@ First things first: to use a custom JavaScript library we need to write... some 
 
 To do this we will create a new folder called `tabulator/` that has the following structure:
 
-:::{.callout-note}
+::: {.callout-note}
 This example uses plain JavaScript with no build step. For an example using typescript and with a build-step see the accompanying article on [making a custom component package.](custom-components-pkg.html)
 :::
 
@@ -45,7 +45,7 @@ tabulator/
 
 Both `tabulator_esm.min.js` and `tabulator.min.css` are downloaded from [tabulator's website.](https://tabulator.info/docs/5.5/install#sources-download) `tableComponent.js` is the script that we will write that contains the code for rendering the table to our Shiny app.
 
-:::{.callout-note}
+::: {.callout-note}
 The code in this article will be abbreviated to show the relevant parts. If you want to see the full code, see the [accompanying repo.](https://github.com/posit-dev/py-shiny-output-binding-example)
 :::
 
@@ -144,7 +144,7 @@ What matters is that we take our data, transform it in some way, and then instan
 
 Don't worry too much about following this particular format because it will change depending on the component that you are wrapping.
 
-:::{.callout-note}
+::: {.callout-note}
 
 This code relies on the `Shiny` object existing in the JavaScript context, but you may want to wrap all the above code in an `if (Shiny)` statement so it only runs if the `Shiny` object exists. This is useful if you're writing a component that might be used in a non-Shiny context because your code won't error out trying to access the non-existant `Shiny` variable and break the document.
 
@@ -189,7 +189,7 @@ def output_tabulator(id, height="200px"):
 ```
 
 
-:::{.callout-note}
+::: {.callout-note}
 We use the `HTMLDependency` function to bind up the assets needed for tabulator that we made in the previous step to make sure that they're included in our app whenever the `output_tabulator()` function is called (but not more than once).
 
 Note the use of `all_files=True` here. This makes it so we can do the ESM import of the Tabulator library. Otherwise `tabulator_esm.min.js` would not be hosted and the JS library wouldn't be able to find it.
@@ -238,7 +238,7 @@ class render_tabulator(Renderer[pd.DataFrame]):
             "type_hints": value.dtypes.astype(str).tolist(),
         }
 ```
-:::{.callout-note}
+::: {.callout-note}
 In the code above we use types so that we can get some type checking in our IDE, but these are not required.
 :::
 
@@ -248,9 +248,9 @@ Here, the value type we've used is `pd.DataFrame`, which helps users know if the
 
 The `auto_output_ui()` method is used to generate the UI for the output if the renderer were to be used in Express mode. In this case we just use the `output_tabulator()` function we wrote earlier.
 
-Finally, renderers use either the `transform(self, value: IT)` or `render(self)` methods to retrieve and transform the result of an output value function into an object that can be sent to the client. `render_tabulator`'s `transform` method returns a dictionary of data (which is JSON-like, e.g. `Jsonifiable`) to be passed to the client side. The `transform` method is called when the output value function returns a non-`None` value. If the value is `None`, the `render` method quits early, returning `None`.
+Finally, renderers use either the `transform(self, value: IT)` or `render(self)` methods to retrieve and transform the result of an output value function into an object that can be sent to the client. `render_tabulator`’s `transform` method returns a dictionary of data (which is JSON-like, e.g. `Jsonifiable`) to be passed to the client side. The `transform` method is called when the output value function returns a non-`None` value. If the value is `None`, the `render` method quits early, returning `None`.
 
-:::{.callout-note}
+::: {.callout-note}
 # Why an asynchronous `transform` function?
 It is required by Shiny `Renderer` that the `transform` be `async`. This allows for asynchronous transformations to occur even if the output value function is synchronous. By providing an async function, `Renderer` can then handle either an async or sync function provided by the user.
 :::
@@ -339,6 +339,7 @@ Which results in the following app:
 
 
 
+```{=html}
 <style>
 /*
   Co-opt the sourceCode class for nice dropshadow to
@@ -371,9 +372,10 @@ Which results in the following app:
     margin-block-start: 0.5rem;
 }
 </style>
+```
 
 
-:::{.sourceCode}
+::: {.sourceCode}
 ![Our app with custom Tabulator component.](./custom-components-result.png){fig-alt="Screenshot of resulting app" class="app-screenshot"}
 :::
 

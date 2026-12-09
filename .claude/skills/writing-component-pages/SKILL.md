@@ -119,20 +119,20 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
 
 Prose explaining what the component is and how to use it.
 
-:::{#variations}
+::: {#variations}
 :::
 
-:::{#kitchen-sink}
+::: {#kitchen-sink}
 :::
 
 See also: [Action Button](../action-button/index.qmd)

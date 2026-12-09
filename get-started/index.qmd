@@ -41,7 +41,6 @@ Create efficient, reactive, and robust web applications and dashboards.
   <div class="traffic-light yellow"></div>
   <div class="traffic-light green"></div>
 </div>
-```
 <pre><code class="language-python">
 {{< include assets/code-welcome.py >}}
 </code></pre>
@@ -54,6 +53,7 @@ Create efficient, reactive, and robust web applications and dashboards.
   codeElement.textContent = codeElement.textContent.trim();
 })();
 </script>
+```
 :::
 
 ::: {.floating-app}

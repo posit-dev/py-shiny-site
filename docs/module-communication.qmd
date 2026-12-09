@@ -58,7 +58,7 @@ You can then pass in values when you call the module in your app.
 Note that you always need to provide an `id` to the module function to define its namespace.
 Using arguments like this makes your modules much more flexible and allows you to encapsulate some of the logic while maintaining the flexibility that your application needs.
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -139,7 +139,7 @@ You can then set the options when you call the module in your app.
 Note that you always need to provide an `id` to the module function to define its namespace.
 Using arguments like this makes your modules much more flexible and allows you to encapsulate some of the logic while maintaining the flexibility that your application needs.
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -241,7 +241,7 @@ my_module("mod1", ui.h1("heading"), ui.p("paragraph"))
 For example, let's say we wanted to display two cards, one which displayed a standard table, and the other displaying an arbitrary set of elements.
 One way we could do this is by writing a module which rendered a table in one card and passed `*args` to a second card.
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -326,7 +326,7 @@ ui = ui.page_fluid(mod_ui(ui.h1("heading"), ui.p("paragraph")))
 For example, let's say we wanted to display two cards, one which displayed a standard table, and the other displaying an arbitrary set of elements.
 One way we could do this is by writing a module which rendered a table in one card and passed `*args` to a second card.
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -408,7 +408,7 @@ While `input.n` is reactive object, calling `input.n()` returns the current valu
 
 ### Express
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -463,7 +463,7 @@ Since all of the module instances are receiving the same reactive object, when t
 
 ### Core
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -542,7 +542,7 @@ This updates the `reactive.value` at the application level.
 
 ### Express
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -594,7 +594,7 @@ def counter(input, output, session, _on_click, starting_value=0, label="Incremen
 
 ### Core
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -680,7 +680,7 @@ To make it a reusable component, you can extract it into a module so that it cou
 To do this, you can have the module function return one of the reactive objects which are defined in the module.
 This reactive object can then be used in the application context like any other reactive object.
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -748,7 +748,7 @@ def city_state(input, output, session):
 To do this, you can have the module's server function return one of the reactive objects which are defined in the module.
 This reactive object can then be used in the application context like any other reactive object.
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -836,7 +836,7 @@ This tuple could then be unpacked in the application context with `city, state =
 
 ### Express
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -902,7 +902,7 @@ def city_state(input, output, session):
 
 ### Core
 
-:::{.column-page}
+::: {.column-page}
 ```{shinylive-python}
 #| standalone: true
 #| components: [editor, viewer]
@@ -989,7 +989,7 @@ It is also possible for an Express app to use a module written with Core syntax.
 
 This is a Shiny Express app which illustrates how to use both types of modules: one written with Express syntax, and the other written with Core syntax.
 
-:::{.column-page}
+::: {.column-page}
 
 ```{shinylive-python}
 #| standalone: true

@@ -24,7 +24,7 @@ The [`chatlas` package](https://posit-dev.github.io/chatlas/) provides a simple 
 To use it, you'll need three things:
 
 1. Pick a [model provider](https://posit-dev.github.io/chatlas/reference/) (e.g., `ChatOpenAI()`).
-2. Define a data model by subclassing `pydantic`'s `BaseModel` class.
+2. Define a data model by subclassing `pydantic`’s `BaseModel` class.
     - Here you'll define the fields and value types you're expecting in the input.
 3. Pass the unstructured input and `data_model` to the `.extract_data()` method.
 

@@ -135,7 +135,7 @@ You may want to reduce or refine your own collection level. Se the portion on [c
 
 ```{.python filename="otel_config.py"}
 
-{{< include apps/opentelemetry/otel_config.py >}}
+{{< include /docs/apps/opentelemetry/otel_config.py >}}
 
 ```
 

@@ -48,10 +48,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZAZwAsBLCXZTmdKQYVkAQUxEG1ACZwGRAK6cAOhFUZ0AfSXIAvMiU4oAczia6AGyXSAFKuQODnLN3QKKmqgA8KdsABU4H2VCZBCAUUo5ZG8KEKIQgAk4CwtSZABlLh4QgEoCe0cQgE1SBWRqKilpFHjCh0MyijcPWL9Y+L4IC244XX8GBTh8hwBiZAAeCdVc1TmIWTo2OQA3ORtXdyImlqJWOFZWTnJcxHrkAAEpBbksDohHZEWYoN9T88epCgUGB82KLCBHw2WZqMEaPRiTA2DTaTh7VZyUGhMAUXDoBAoVGvMAAXwAukA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -70,5 +70,5 @@ See [Verbatim Text](../verbatim-text/index.qmd) to display string values as they
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

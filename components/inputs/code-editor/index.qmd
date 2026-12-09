@@ -72,10 +72,10 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -102,10 +102,10 @@ The editor automatically switches between `theme_light` and `theme_dark` when us
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::
 
-:::{#kitchen-sink}
+::: {#kitchen-sink}
 :::
 
 See also: [Text Area](../text-area/index.qmd), [Submit Textarea](../submit-textarea/index.qmd)

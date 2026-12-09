@@ -1,7 +1,6 @@
 sidebar: templates
 format:
   html:
-    template: _partials/gallery-article.template
     page-layout: article
     css:
       - /components/_partials/components.css
@@ -11,5 +10,7 @@ format:
     include-after-body: ../components/_partials/componentsjs.html
 filters:
   - shinylive
+  # Writes the page header and app frame.
+  - _partials/gallery-article.lua
 
 repo-actions: false

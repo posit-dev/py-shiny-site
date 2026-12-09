@@ -8,7 +8,7 @@ aliases:
 
 This article covers various levels of ways of customizing the overall look and feel of your Shiny app.
 
-:::{.callout-tip}
+::: {.callout-tip}
 #### Customizing components
 
 The techniques covered here are intentionally generic (i.e., applies to all UI).

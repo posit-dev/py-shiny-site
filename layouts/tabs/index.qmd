@@ -70,7 +70,7 @@ Tabs and navigation allow you to create apps that have multiple pages.
 
 ## Tabset with pill navigation
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis
@@ -96,7 +96,7 @@ Follow these steps to create an app with a tabset with pill navigation layout:
 
 ## Tabset with underline navigation
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis
@@ -124,7 +124,7 @@ To place an underlined tabset inside a card, use `ui.navset_card_underline()` in
 
 ## Tabset with pill list navigation
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false
@@ -148,7 +148,7 @@ Follow these steps to create an app with a pill list navigation layout. A pill l
 
 ## Tabset with tab navigation
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false
@@ -172,7 +172,7 @@ Follow these steps to create an app with a tab navigation layout:
 
 ## Card with a tabbed tabset
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false
@@ -196,7 +196,7 @@ Follow these steps to add a card with a tabbed tabset to your app:
 
 ## Card with a pill tabset
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false
@@ -220,7 +220,7 @@ Follow these steps to add a card with a pill tabset to your app:
 
 ## Card with an underline tabset
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false
@@ -246,7 +246,7 @@ Follow these steps to add a card with an underline tabset to your app:
 
 Sometimes you want the panel-switching behavior of a tabset, but you want to drive it from your own controls rather than from a row of tabs — for example a multi-step wizard driven by "Next" and "Back" buttons. `ui.navset_hidden()` renders the panels with the navigation hidden, and you change the visible panel from the server with [`ui.update_navset()`](https://shiny.posit.co/py/api/core/ui.update_navset.html).
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false
@@ -274,7 +274,7 @@ The nav links are still present in the HTML, just hidden with CSS, so this is a 
 
 ## Vertically collapsing accordion panels
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false

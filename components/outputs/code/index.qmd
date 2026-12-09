@@ -29,10 +29,10 @@ listing:
     signature: render.code(_fn=None, *, placeholder=True)
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details

@@ -53,7 +53,7 @@ async def result():
     return f"Result: {input.n()}"
 ```
 
-:::{.callout-note}
+::: {.callout-note}
 In the `@reactive.event()` example above, the function does _not_ execute the first time when the session starts; it will wait until the user presses the button.
 If you want it to execute once when the session starts, you can use `@reactive.event(input.compute, ignore_none=False)`.
 :::

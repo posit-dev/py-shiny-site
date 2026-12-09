@@ -48,7 +48,7 @@ listing:
     signature: chat.append_message(message)
 ---
 
-:::{#example}
+::: {#example}
 :::
 
 The example above is a bare-bones chat interface where the "assistant" simply echoes back the user's input.

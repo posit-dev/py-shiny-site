@@ -88,10 +88,10 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -120,7 +120,7 @@ By default `multiple=True`, so users can expand several panels at once. Set `mul
 
 Pass `icon` to `ui.accordion_panel()` to place an element (such as a [Font Awesome](https://fontawesome.com/) icon from `faicons`) just before the title. Use the accordion's `width` and `height` arguments to constrain its size; when `height` is set the panel bodies scroll within the accordion.
 
-:::{#variation-update-panel}
+::: {#variation-update-panel}
 :::
 
 ### Adding and removing panels dynamically
@@ -132,10 +132,10 @@ Panels do not have to be fixed at startup. From the server you can:
 - `ui.insert_accordion_panel(id, panel, target=None, position="after")` — add a new panel.
 - `ui.remove_accordion_panel(id, target)` — remove one or more panels by value.
 
-:::{#variation-insert-remove}
+::: {#variation-insert-remove}
 :::
 
-:::{#kitchen-sink}
+::: {#kitchen-sink}
 :::
 
 See also: [Card](../cards/index.qmd) | [Toolbar](../toolbar/index.qmd)

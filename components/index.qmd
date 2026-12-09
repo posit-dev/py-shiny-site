@@ -97,7 +97,7 @@ Add these components to [Shiny Layouts](/layouts/index.qmd) to give your app a n
 
 <!-- Begin List area -->
 :::::::: {.column-screen-inset .mx-auto style="max-width: 1300px;"}
-:::::: {.grid .list-section #inputs}
+:::::: {#inputs .grid .list-section}
 
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
@@ -115,7 +115,7 @@ Inputs allow users to interact with the webpage by clicking a button, entering t
 ::::
 
 ::::::
-:::::: {.grid .list-section style="margin-top: -1px;" #outputs}
+:::::: {#outputs .grid .list-section style="margin-top: -1px;"}
 :::: {.g-col-xl-3 .g-col-12}
 
 ::: {.sticky-xl-top .pt-4}
@@ -133,7 +133,7 @@ Outputs create a spot on the webpage to display results from the server, such as
 ::::
 
 ::::::
-:::::: {.grid .list-section style="margin-top: -1px;" #display-messages}
+:::::: {#display-messages .grid .list-section style="margin-top: -1px;"}
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
 
@@ -150,7 +150,7 @@ Provide feedback to your user with notifications, progress bars, and tooltips.
 ::::
 
 ::::::
-:::::: {.grid .list-section style="margin-top: -1px;" #layouts}
+:::::: {#layouts .grid .list-section style="margin-top: -1px;"}
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
 

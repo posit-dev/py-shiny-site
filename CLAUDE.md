@@ -258,6 +258,22 @@ This repository uses `py-shiny/` as a git submodule. This allows:
 
 All code examples use Shinylive to run Python in the browser via WebAssembly. This means examples are immediately runnable without a backend server.
 
+**Write markdown that Quarto 2 (`q2`) can parse.** Its parser is stricter than
+Pandoc's, and a page it can't parse is skipped:
+
+- Put a space after a div fence (`::: {.callout-note}`, not `:::{.callout-note}`),
+  and put the `#id` first in an attribute block (`{#install .grid}`).
+- Write an apostrophe right after code or a plural as `’` (`` `ui.card()`’s ``,
+  `Polars’`); a straight `'` there is read as an unclosed quote.
+- Put raw `<style>`, `<script>` and `<iframe>` HTML inside a ```` ```{=html} ````
+  block.
+- No inline code (`` `{python} x` ``) inside a link; print the sentence from a
+  cell instead.
+- In an included partial, give include paths from the project root
+  (`{{< include /docs/apps/x.py >}}`); Quarto 1 and Quarto 2 resolve relative
+  paths from different folders.
+- Escape a `*`, `~` or `[` that is text (`n\*2`, `\~65,000`, `\[value\]`).
+
 **Terminal commands in the docs assume `uv`:**
 
 - **Install** extra packages into the reader's environment with `uv pip install <pkg>`, not `pip install` or `uv add` (`uv add` needs a `pyproject.toml`, and these pages add to an existing environment). This matches the uv tab in `get-started/install.qmd`.

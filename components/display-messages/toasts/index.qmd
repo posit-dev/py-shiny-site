@@ -80,10 +80,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZAZwAsBLCXZTmdKQYVkAQUxEGcKMQqcAbnCIBXTgB0IGjOgD6q5AF5kqnFADmcHXQA2qgCYAKDchfHOWbumUUdMueR0AI28KcicwDlIAdzVCZFiAZXZo5FCoVgpYgEoCZ1cTT29fWU4A4IpQiHCuOzhYoliACU5a1NJ0zLAcjSyNPohaujY4BkUGB0KKIlJvLynh1lZSiCzEPJcAASk-BTgsODo6OFl15C3pEsV9xUoJiDmsSKjeiFdkQeQdB1XTt5MnnRpDJOV5vMEuExAigg8Gw1yxAAqXFYbQ6bAoUFwKOUlE41mQuBmyBqcD4FCw9V+cNcLQMsXQIyWGWoPih9RcAGJkAAeblU6nvZQMKD+CA6VgGABy5CU-OpxGspFYUEC1jgBgAYlBrKxZaCBS84S9TucdlcDkcTvqzttLns4DdoZMsCTDa4Pl8fta-u4SYD2sD6YzOMzKP6OtlOTy+ZpY9pDGJMA5tHpOERdaMRi84mAKLgGbRc3AAB4UMAAXwAukA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -121,5 +121,5 @@ Toasts and [notifications](../notifications/index.qmd) overlap heavily — both 
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

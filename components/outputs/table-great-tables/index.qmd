@@ -77,10 +77,10 @@ listing:
     signature: render_gt(fn)
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -99,5 +99,5 @@ See the [Great Tables user guide](https://posit-dev.github.io/great-tables/user-
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

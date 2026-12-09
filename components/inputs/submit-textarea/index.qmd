@@ -70,10 +70,10 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -102,10 +102,10 @@ To update the input from the server, call `ui.update_submit_textarea()` within a
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::
 
-:::{#kitchen-sink}
+::: {#kitchen-sink}
 :::
 
 See also: [Text Area](../text-area/index.qmd), [Code Editor](../code-editor/index.qmd), [Chat](../../display-messages/chat/index.qmd)

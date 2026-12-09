@@ -481,7 +481,7 @@ With URL bookmarking, the application state is encoded directly in the URL query
 
 **Limitations:**
 
-- URL length limits (~65,000 characters)
+- URL length limits (\~65,000 characters)
 - State is visible in the URL
 - Not suitable for sensitive data
 

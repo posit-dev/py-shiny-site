@@ -50,7 +50,7 @@ The Logfire API uses PostgreSQL syntax for queries. You can use standard SQL ope
 
 
 ```python
-{{< include apps/opentelemetry/test-download-traces.py >}}
+{{< include /docs/apps/opentelemetry/test-download-traces.py >}}
 ```
 
 This final query to get the average duration of Shiny reactive spans will yield something like:

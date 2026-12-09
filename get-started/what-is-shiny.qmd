@@ -115,6 +115,7 @@ Here's a full Shiny application in action, complete with [reactivity](/docs/reac
 
 ::::: {.column-screen-inset .mb-4}
 ::: {.hello-output}
+```{=html}
 <iframe
   src="https://gallery.shinyapps.io/template-dashboard/"
   frameborder="0"
@@ -132,6 +133,7 @@ Here's a full Shiny application in action, complete with [reactivity](/docs/reac
   }
 }
 </style>
+```
 :::
 :::::
 

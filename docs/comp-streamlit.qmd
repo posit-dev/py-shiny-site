@@ -98,7 +98,7 @@ Shiny express apps look very similar to Streamlit apps, but run much more effici
 Unlike Streamlit, Shiny does not rerender the application every time an input is changed, but instead keeps track of the relationships between components and minimally rerenders the components which need to be updated.
 The framework does this automatically when the application is run, and so you don't need to manually define the execution method for your app.
 
-:::{.column-screen-inset}
+::: {.column-screen-inset}
 ``` {python}
 #| output: asis
 #| echo: false
@@ -160,7 +160,7 @@ flowchart LR
   R{Reset} -.-> S
 ```
 
-:::{.column-screen-inset}
+::: {.column-screen-inset}
 ``` {python}
 #| echo: false
 #| output: asis

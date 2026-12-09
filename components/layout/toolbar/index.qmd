@@ -111,10 +111,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZOqASzIgGdl2Z0pBhT5cA+twBuAcwA6ERs2TcAFuwi4+AoSICCmIgzhRiFdpLiHqAEzgMiAV3bz5GdGKfIAvMic4o0nBidOwAHnDWABTyyLG+7FjEUAxRMXHpfkkpYirGtgzRYACycNzcAXDIAMLMgtx2smAAlARp6bGZydZiAEak1rjREO0j8Vjq6A4UEg49MOzTVKEUycZDoxvIjfBlFY2tw5sjADZQPXDHXo0lu4H7bUdx6KfEcCqkx-lXYDXa9ci4UgOBjIHblQJYSH3Q6POJMADu3C8ABYDrD0hRSB8eskvH5Mdjkut0SN8VjjjiGGIJlMJBc4KZiSSNo10Ax2EIFrhoczNqdzpdGgAFdmcijcwgPXnpYjvTilLzARoAGVI8P2W2KEXYDhgGsaAAl2NIVI0ALpo6UjerHBlUazfErWHV6yUwq1xTjkLxeiASGSFOinOTNS1WlpS5lkwlU52Sdj5SIR9286MU5LUiCTaY9KaYiBMj2xRpQCgrWU8otxfkXb66MsmU1uquerg+8RSaSFdAYOzEY7sdCNZNFkceqAD6QQb7sk0USsksdHJftFfpOgOY7HCTEIzULwAFQYDkskdiuWNKgo3wATABWAAM6FCC+QK86KULGQSWW6uSgiaNAAytQIg3OCpTDmG7Qft0fQDF+ox+ECFDZh47CFGCFTcGIKHZlBZ5vtB66btu3C7nA+5HiexFxBec63o+z6vsmTQuBA8i2HQyh2BYBQ0hQRB4VMRD1GUHIQE0iAPFhgS8D4RgmGYFhYJIE4npEwBmmxHHugAAkYED5FgTgPFxoKlBBOHCRQSbSSmcQwNw0hiAO3AiD4smlFggS2TpGzsNxECkCITkuW5FD2bCRgUMCwx+OghQAHKkBZtylDxlAAnAFBYBq7m4La3xkMcQgoAAxAAHNVADcw7sRsMVxWMcaISMABUSoOUcCVteidCNKAYXAAA5GyHLsuKI1mgAvmayAgMNI1LBQ00za+vIFUV2zJNI6goMiz7IA+dXNsy-nMnQQigs5fDDEYfH1FEYWuew7kXUcZqETpDwGcYpjmHAWBwHQdB2r9ikAypcAWJQkQCVgXkfcg5liHZhFeWIK3eHd2aI5ZFRJoRgVpRBWNwMsyBQEZpMVOTyxYO57KJVJhEysChnTF58nIBFkTcz5OVJsjGzEBzoFiALbg2H1GwgI0K2NCgmMrUQrKipNEooAj41ioMTTrd1q5s45BNyYzQtiwwnOS2bpQ-bpbg4-oiVuOhom8XYOmEKg4roAgKBgCtYBzUAA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -142,22 +142,22 @@ Toolbars can contain:
 - **Dividers**: Use [`ui.toolbar_divider()`](https://shiny.posit.co/py/api/ui.toolbar_divider.html) to add visual separator lines between groups of elements.
 - **Spacers**: Use [`ui.toolbar_spacer()`](https://shiny.posit.co/py/api/ui.toolbar_spacer.html) to create flexible space that pushes subsequent elements to the opposite end of the toolbar.
 
-:::{#variation-with-spacer}
+::: {#variation-with-spacer}
 :::
 
 ### Toolbar in input components
 
 You can use toolbars in the label of input components to provide additional information or action buttons integrated directly in the component.
 
-:::{#variation-info-tooltip}
+::: {#variation-info-tooltip}
 :::
 
 
-:::{#variation-input-label}
+::: {#variation-input-label}
 :::
 
 
-:::{#variation-submit-textarea}
+::: {#variation-submit-textarea}
 :::
 
 ### Accessibility

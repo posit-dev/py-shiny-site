@@ -48,7 +48,7 @@ def server(input, output, session):
 This example uses `otel.suppress()`, custom spans, and custom attributes.
 
 ```python
-{{< include apps/opentelemetry/test-app-suppression.py >}}
+{{< include /docs/apps/opentelemetry/test-app-suppression.py >}}
 ```
 ![Custom spans with suppression of automatic Shiny spans](opentelemetry/images/suppressed_traces.png)
 
@@ -134,7 +134,7 @@ Using Logfire's DuckDB instrumentation, you can automatically trace all database
 ## Full Example Code
 
 ```python
- {{< include apps/opentelemetry/test-app-db.py >}}
+ {{< include /docs/apps/opentelemetry/test-app-db.py >}}
 ```
 
 :::
@@ -152,7 +152,7 @@ Using `opentelemetry-instrumentation-anthropic`, you get automatic traces for al
 ## Full Example Code
 
 ```python
-{{< include apps/opentelemetry/weather_app/app-demo-all.py >}}
+{{< include /docs/apps/opentelemetry/weather_app/app-demo-all.py >}}
 ```
 
 :::

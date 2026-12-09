@@ -17,3 +17,9 @@ The article pages (/templates/_____/index.qmd) get styling from /components/_par
 div.sourceCode, pre.console {
   border: 1px solid #DEE2E6;
 }
+
+/* gallery-article.lua writes the page's header, title included. Hide the
+   title block that Quarto writes too. */
+#title-block-header {
+  display: none;
+}

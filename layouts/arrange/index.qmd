@@ -262,7 +262,7 @@ They determine their own height based on the height of their contained elements.
 However, `ui.page_fillable(ui.output_plot("plot", height="100%"))` will work as expected because `ui.page_fillable()` fixes the `<body>` height at 100% of the window height.
 
 Note that `ui.page_fillable(ui.output_plot("plot"))` may not cause the plot to fill the page.
-Like most Shiny output widgets, `ui.output_plot()`'s default height is a fixed number of pixels.
+Like most Shiny output widgets, `ui.output_plot()`’s default height is a fixed number of pixels.
 You must explicitly set `height="100%"` if you want a plot (or htmlwidget, say) to fill its container.
 
 One must be careful what layouts/panels/elements come between the `ui.page_fillable()` and the plots/widgets.

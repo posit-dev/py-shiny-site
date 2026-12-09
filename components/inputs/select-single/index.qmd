@@ -53,10 +53,10 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -83,5 +83,5 @@ See also: [Select (Multiple)](../select-multiple/index.qmd) and [Selectize (Mult
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

@@ -51,12 +51,12 @@ from docs.helpers import express_core_preview, shinylive_app_preview
 
 A navbar adds a navigation bar to your app, allowing users to easily navigate your app.
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Navbar at top
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis
@@ -80,7 +80,7 @@ Follow these steps to add a navbar to the top of your app:
 
 ## Navbar at bottom
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis
@@ -111,7 +111,7 @@ Follow these steps to add a navbar to the bottom of your app:
 
 `ui.page_navbar()` makes the navbar the whole page layout. If you instead want a navbar as one element *among others* — with content above or below it — use `ui.navset_bar()` inside a regular page function such as `ui.page_fluid()`. It takes the same nav items and the same `navbar_options`.
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis

@@ -32,10 +32,10 @@ listing:
     signature: render.plot(_fn=None, *, alt=None, width=MISSING, height=MISSING, **kwargs)
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details

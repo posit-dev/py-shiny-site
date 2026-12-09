@@ -201,8 +201,8 @@ def write_new_component_dir(path):
         f.write("---\n\n")
         f.write(
             body.replace(
-                ":::{#component}\n:::",
-                ":::{#example}\n:::\n\n:::{#relevant-functions}\n:::",
+                "::: {#component}\n:::",
+                "::: {#example}\n:::\n\n::: {#relevant-functions}\n:::",
             )
         )
 
