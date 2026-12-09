@@ -221,6 +221,14 @@ the patch file's header for how to re-port or retire it. If you edit the cache
 block in `_extensions/quarto-ext/shinylive/shinylive.lua`, regenerate the patch
 file so the two stay in sync (`git apply --reverse --check` must pass).
 
+A second patch, `scripts/patches/shinylive-quarto2.patch`, adds a Quarto 2
+(`q2`) path to the same file (ported from posit-dev/py-shiny#2646). It is a diff
+against the cache-patched file, so `make quarto-extensions` applies the two in
+order. The vendored `interlinks.lua` has matching Quarto 2 changes (project
+root and un-encoded backticks). Both are behind version/feature checks, so
+Quarto 1 is unaffected. `make test-quarto2-filters` renders a one-page project
+with `q2` to check them.
+
 ### Git Submodule Pattern
 
 This repository uses `py-shiny/` as a git submodule. This allows:
