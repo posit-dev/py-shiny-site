@@ -6,7 +6,7 @@ Sometimes in a Shiny app, you need to perform a long-running operation, like loa
 If you do this in reactive code, it can cause two problems:
 
 1. **The current user's app stops responding.** While a session runs its reactive code, it does not process new input values or update its outputs. The user may think that the app has crashed.
-2. **Other users' apps stop responding.** If the operation is synchronous, it blocks the Python process. Every other session that the process serves (to a different user or other tab) must wait until the operation finishes. To those users, the app just feels slow for no reason.
+2. **Other users’ apps stop responding.** If the operation is synchronous, it blocks the Python process. Every other session that the process serves (to a different user or other tab) must wait until the operation finishes. To those users, the app just feels slow for no reason.
 
 Async reactive code solves the second problem.
 An `ExtendedTask` solves both.

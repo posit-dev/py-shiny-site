@@ -33,10 +33,10 @@ listing:
     signature: ui.MarkdownStream.stream(content, clear=True)
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details

@@ -16,7 +16,7 @@ Gaining timing insights into applications that leverage [Generative AI](https://
 :::
 
 ```python
-{{< include apps/opentelemetry/weather_app/app-demo-all.py >}}
+{{< include /docs/apps/opentelemetry/weather_app/app-demo-all.py >}}
 ```
 
 You'll notice that the `app.py` has no OpenTelemetry specific code within the app itself. We only need to set system environment variables and (optionally) add our AI provider's instrumentation package.
@@ -63,7 +63,7 @@ The traces above recorded a single user session where the user asked for the wea
 
 - The Shiny session lifecycle, including `session_start` and `session_end`
 - Many `Set reactive.value` spans for handling user input.
-- Reactive updates triggered by changes in the `session`'s input
+- Reactive updates triggered by changes in the `session`’s input
 - An `ExtendedTask` span for the computation of the AI agent response
 - 2x `anthropic.chat` spans representing calls to the AI agent model
 - A single `get_weather_forecast` tool call being executed

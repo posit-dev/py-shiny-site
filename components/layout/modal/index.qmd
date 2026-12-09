@@ -54,10 +54,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZAZwAsBLCXZTmdKQYVkAQUxEGcKMQqcAbnCIBXTgB0IGjOgD6q5AF5kqnFADmcHXU4APOABMAFCe7plFHTLnkdAI3cU5I5qYAA2pGbcIUQhADIR3MiByPZQFFC+UKxwIQCUuRqFEPZwdGxwDIoMjq7uRKTubhRE2aysnOS5iBrIvcgAAlJeCnBYpXRwsj19g9KyI2OKlDUQTVjhkRAFEH0ppcg6jl3Tu70sRiYwpKmhjr0AxMgAPE8np7suq+46VDYUwZBYDlCMgQgBVbIMaDwbpgXIEN7vXqfJo6dBZVgAdyEThC6La2IY9mioLAAAUMYT7LD4YikSjvsMfP4KIEIACyBAIJMKCSQgBhcjcqZwhE7JG7OQUUJwAwhAAiaQyWTgyH5UhKlE4UFCrBJyEeLzp72krFwOmI4WyBgAKgxlEoHs9XuKJb06KRSFQGAYAHLkR0G53G5C5J1G12nS7XHU6DikTGOGDbN6zYaKMZ0CaycMu3Zp+YZuBLf61ChYTnCihhoMR3YlMo6Q5dXMh6M3HRSK6KI6tyO7R6CkpJUjISs85CYzgUdh8L7l6FwXtQYpztb4rE43v3CNFbSGMSYRzaPScFoVKrbEFgCi4dAIFA3uB-MAAXwAukA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -90,5 +90,5 @@ See Also: [Notifications](../../display-messages/notifications/index.qmd) provid
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

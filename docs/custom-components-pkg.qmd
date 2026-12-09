@@ -49,7 +49,7 @@ function ColorPickerReact({
 
 ```
 
-:::{.sourceCode}
+::: {.sourceCode}
 ![Output of `ColorPickerReact` component](custom-components-color-picker.png){width=200px fig-alt="Screenshot of color picker component" class="app-screenshot pad-top"}
 :::
 
@@ -381,7 +381,7 @@ app = App(app_ui, server)
 
 This is a simple example app that can be used to test the component while developing. It uses the `fancy_color_picker` function we defined in `fancy_color_picker.py` to add the component to the app. It also uses the `render.text` decorator to render the value of the input to the page.
 
-:::{.sourceCode}
+::: {.sourceCode}
 ![Example app running with color picker](custom-components-pkg-example-app.png){fig-alt="Screenshot of example app running" class="app-screenshot"}
 :::
 
@@ -430,7 +430,7 @@ app = App(app_ui, server)
 
 :::
 
-
+```{=html}
 <style>
 /*
   Co-opt the sourceCode class for nice dropshadow to
@@ -463,3 +463,4 @@ app = App(app_ui, server)
     margin-block-start: 0.5rem;
 }
 </style>
+```

@@ -108,6 +108,11 @@ test-site-links-checker: $(PYBIN)
 test-api-anchors: $(PYBIN)
 	$(UVRUN) pytest scripts/test_api_anchors.py -n0
 
+# Renders a one-page project with q2 to check templates/_partials/gallery-article.lua.
+.PHONY: test-gallery-article
+test-gallery-article: $(PYBIN)
+	$(UVRUN) pytest scripts/test_gallery_article.py -n0
+
 # Renders a one-page project with q2 to check the vendored shinylive and
 # interlinks filters. Needs the shinylive web assets.
 .PHONY: test-quarto2-filters

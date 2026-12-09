@@ -35,10 +35,10 @@ listing:
       border=0, **kwargs)
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details

@@ -71,10 +71,10 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -101,10 +101,10 @@ To actually run work in the background, move it out of the reactive graph with [
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::
 
-:::{#kitchen-sink}
+::: {#kitchen-sink}
 :::
 
 See also: [Action Button](../action-button/index.qmd)

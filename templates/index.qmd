@@ -105,7 +105,7 @@ Shiny Templates
 <!-- Begin List area -->
 :::::::: {.column-screen-inset .mx-auto style="max-width: 1300px;"}
 
-:::::: {.grid .list-section #basic-apps}
+:::::: {#basic-apps .grid .list-section}
 
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
@@ -120,7 +120,7 @@ Basic starting points highlighting common [layouts](https://shiny.posit.co/py/la
 
 ::::::
 
-:::::: {.grid .list-section #gen-ai}
+:::::: {#gen-ai .grid .list-section}
 
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
@@ -135,7 +135,7 @@ Go from a basic [Gen AI](../docs/genai-inspiration.qmd) chatbot to something mor
 
 ::::::
 
-:::::: {.grid .list-section style="margin-top: -1px;" #dashboards}
+:::::: {#dashboards .grid .list-section style="margin-top: -1px;"}
 
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
@@ -151,7 +151,7 @@ At their core, dashboards are a combination of [sidebar layout](https://shiny.po
 ::::::
 
 
-:::::: {.grid .list-section style="margin-top: -1px;" #streaming}
+:::::: {#streaming .grid .list-section style="margin-top: -1px;"}
 
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}
@@ -167,7 +167,7 @@ Reactive [file reading](https://shiny.posit.co/py/docs/reactive-patterns.html#fi
 ::::::
 
 
-:::::: {.grid .list-section style="margin-top: -1px;" #data-entry}
+:::::: {#data-entry .grid .list-section style="margin-top: -1px;"}
 
 :::: {.g-col-xl-3 .g-col-12}
 ::: {.sticky-xl-top .pt-4}

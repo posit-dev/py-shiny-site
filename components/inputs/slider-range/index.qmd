@@ -49,10 +49,10 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -75,5 +75,5 @@ The value of an input component is accessible as a reactive value within the `se
 
 See also: [Slider](../slider/index.qmd)
 
-:::{#kitchen-sink}
+::: {#kitchen-sink}
 :::

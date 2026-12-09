@@ -36,10 +36,10 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details

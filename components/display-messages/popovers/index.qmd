@@ -63,10 +63,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZAZwAsBLCXZTmdKQYVkAQUxEGcKMQqcAbnCIBXTgB0IGjOgD6q5AF5kqnFADmcHXQA2qgCYAKDchfHOWbumUUdMueR0AI28KcicwQIoIHQ5SAHc1QmREgGV2eORBQUUGRKJiayhWVh0DRJgKAFoAZmR4GsSASgJnVxNPb19ZTgDgilCIcMjogtJWODzksABhazG4TNJsuFykgqKSsrAKmrq4BrBm1pd2iC8fPx7ovoGhqL10OygqScSAJTh0QuIFskpqCisSbrYqlcpVWr1apNFoQVxuLCBBgOI5wtruLKkHJONHwk7uDoXbq9EJhY54+GJYY6OI6TE5V5gUTIG7kZBxTgUdjIKCLZarfKFUFbHbQsDk+GoikuRLM+DFcwLbisTh2BZchb0lZYPIS1xyCjWOBbZlagV6lyqrbUs263HIVGNDTOiBquhsFbYwlEUjec5EcbFK6NRDkgACUkuiiwcDodDgsnDke60bgikoDkJiPusTiTvtbrY6VpZpRoft8JMykez0spap91tSVzBgAKgxlHBGi4AMTIAA8-Zd8Ij0hTcBjcYTFCTY7kqfTFEzZ282ZGc3G+fhhdG4zpSyxKzLFoR1aeVH3-Lu0SbAeLBgAYlBrJvewOh5p7aOoxPY-HE1+ybzr+i7Luca4POeXbkoWUhfDIdYHtiIYnn2AAKYyclcz48gwZjKPAlCsMgcHfOq7ALIEpB2LgADcyAAAYGkaDEkZ8ZHERqyAUVAaoMDqFbolgZ61peh7IielIRI2SErIyohwiJVB2HsCoWDqSTMcasqKTWyl8uJiQnt2yB9oOLpaJghhiJgDjaHonABp6Kz5kkYAULg6AICg7lwAAHhQYAAL4ALpAA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -97,5 +97,5 @@ See Also: [Tooltips](../tooltips/index.qmd) show a short message on hover. [Moda
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

@@ -36,10 +36,10 @@ listing:
     signature: render.image(_fn=None, *, delete_file=False)
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details

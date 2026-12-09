@@ -40,7 +40,7 @@ A sidebar layout creates a sidebar, typically used for inputs, and a large main 
 
 ## Sidebar on the left
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis
@@ -64,7 +64,7 @@ Follow these steps to add a left-side sidebar to your app:
 
 ## Sidebar on the right
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis
@@ -91,7 +91,7 @@ Follow these steps to add a right-side sidebar to your app:
 
 ## Sidebar within a card
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis
@@ -115,7 +115,7 @@ Follow these steps to add a sidebar within a card to your app:
 
 ## Collapsed sidebar
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 
 ```{python}
 #| output: asis

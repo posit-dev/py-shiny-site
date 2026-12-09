@@ -37,10 +37,10 @@ listing:
     signature: ui.Progress.set(value=None, message=None, detail=None)
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details

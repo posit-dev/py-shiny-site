@@ -145,7 +145,7 @@ from docs.helpers import express_core_preview, shinylive_app_preview
 
 Use cards and panels to define areas of related content.
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Cards
@@ -158,37 +158,37 @@ A `ui.card()` is designed to handle any number of "known" card items (e.g., `ui.
 
 At their core, `ui.card()` and card items are just an HTML `div()` with a special Bootstrap class, so you can use Bootstrap's utility classes to customize things like [colors](https://getbootstrap.com/docs/5.2/utilities/background/), [text](https://getbootstrap.com/docs/5.2/utilities/text/), [borders](https://getbootstrap.com/docs/5.2/utilities/borders), etc.
 
-:::{#variation-hello-card}
+::: {#variation-hello-card}
 :::
 
 ### Implicit `card_body()`
 
 If you find yourself using `ui.card_body()` without changing any of its defaults, consider dropping it altogether since any direct children of `ui.card()` that aren't "known" `ui.card()` items are wrapped together into an implicit `ui.card_body()` call.
 
-:::{#variation-implicit-card-body}
+::: {#variation-implicit-card-body}
 :::
 
 ### Restricting growth
 
-By default, a `ui.card()`'s size grows to accommodate the size of its contents. Thus, if a `ui.card_body()` contains a large amount of text, tables, etc., you may want to specify a `height` or `max_height`. That said, when laying out [multiple cards](#multiple-cards), it's likely best not to specify height on the `ui.card()`, and instead, let the layout determine the height.
+By default, a `ui.card()`’s size grows to accommodate the size of its contents. Thus, if a `ui.card_body()` contains a large amount of text, tables, etc., you may want to specify a `height` or `max_height`. That said, when laying out [multiple cards](#multiple-cards), it's likely best not to specify height on the `ui.card()`, and instead, let the layout determine the height.
 
 Although scrolling is convenient for reducing the amount of space required to park lots of content, it can also be a nuisance to the user. To help reduce the need for scrolling, consider pairing scrolling with `full_screen=True` (which adds an icon to expand the card's size to the browser window). Notice how, when the card is expanded to full-screen, `max_height`/`height` won't affect the full-screen size of the card.
 
-:::{#variation-restricting-growth}
+::: {#variation-restricting-growth}
 :::
 
 ### Filling outputs
 
-A `ui.card()`'s default behavior is optimized for facilitating filling layouts. More specifically, if a **fill item** (e.g., `ui.output_plot()`), appears as a *direct child* of a `ui.card_body()`, it resizes to fit the `ui.card()`'s specified height. This means, by specifying `height="250px"` we've effectively shrunk the plot's height from its default of 400 down to about 200 pixels. And, when expanded to `full_screen`, the plot grows to match the `ui.card()`'s new size.
+A `ui.card()`’s default behavior is optimized for facilitating filling layouts. More specifically, if a **fill item** (e.g., `ui.output_plot()`), appears as a *direct child* of a `ui.card_body()`, it resizes to fit the `ui.card()`’s specified height. This means, by specifying `height="250px"` we've effectively shrunk the plot's height from its default of 400 down to about 200 pixels. And, when expanded to `full_screen`, the plot grows to match the `ui.card()`’s new size.
 
-:::{#variation-filling-outputs}
+::: {#variation-filling-outputs}
 :::
 
 ### Multiple cards {#multiple-cards}
 
 `ui.layout_columns()` is especially nice for laying out multiple cards since each card in a particular row will have the same height (by default).
 
-:::{#variation-content-divided-by-cards}
+::: {#variation-content-divided-by-cards}
 :::
 
 Follow these steps to create an app with content separated into cards:
@@ -203,19 +203,19 @@ Follow these steps to create an app with content separated into cards:
 
 Use `ui.navset_card_underline()` inside a card to create tabbed content.
 
-:::{#variation-tabbed-card}
+::: {#variation-tabbed-card}
 :::
 
 ### Card with sidebar {#card-sidebar}
 
 Use `ui.layout_sidebar()` inside a card to create a card with a sidebar layout. This pattern is useful for cards that need input controls or filters alongside their main content.
 
-:::{#variation-card-sidebar}
+::: {#variation-card-sidebar}
 :::
 
 ## Floating panel {#floating-panel}
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false
@@ -240,7 +240,7 @@ You can also use `ui.img()` to create this effect:
 
   1. Pass `ui.img()` to any Shiny UI page method (e.g., `ui.page_fluid()`). `ui.img()` creates an image.
 
-  2. Pass the path or URL of your desired image to `ui.img()`'s `src` parameter. Set additional parameters to control the appearance of the image (e.g., `width` and `height`).
+  2. Pass the path or URL of your desired image to `ui.img()`’s `src` parameter. Set additional parameters to control the appearance of the image (e.g., `width` and `height`).
 
 
 See also: [`ui.panel_fixed()`](https://shiny.posit.co/py/api/ui.panel_fixed.html). `ui.panel_fixed()` is equivalent to calling `ui.panel_absolute()` with `fixed=True` (i.e., the panel does not scroll with the rest of the page).
@@ -249,7 +249,7 @@ See also: [`ui.panel_fixed()`](https://shiny.posit.co/py/api/ui.panel_fixed.html
 
 Use [`ui.panel_conditional()`](https://shiny.posit.co/py/api/core/ui.panel_conditional.html) to show or hide a group of UI elements based on the state of your inputs, without a round trip to the server.
 
-:::{.column-screen-inset-right style="max-width:800px;"}
+::: {.column-screen-inset-right style="max-width:800px;"}
 ```{python}
 #| output: asis
 #| echo: false

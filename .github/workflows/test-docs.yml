@@ -100,6 +100,9 @@ jobs:
       - name: Generated-api anchor fixup
         run: make test-api-anchors
 
+      - name: Template page header and app frame
+        run: make test-gallery-article
+
       # Renders a one-page project with q2, so it needs the shinylive web assets.
       - name: Set up shinylive web assets
         uses: ./.github/internal/setup-shinylive-assets

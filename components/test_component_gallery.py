@@ -137,7 +137,7 @@ listing:
       - components/example/index.qmd
 ---
 
-:::{#components}
+::: {#components}
 :::
 """
     )

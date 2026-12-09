@@ -109,10 +109,10 @@ listing:
     image: valuebox.gif
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -135,5 +135,5 @@ Since the value box is only a UI component, if you want to make it interactive (
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

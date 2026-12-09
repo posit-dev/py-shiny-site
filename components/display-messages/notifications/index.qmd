@@ -62,10 +62,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZAZwAsBLCXZTmdKQYVkAQUxEGcKMQqcAbnCIBXTgB0IGjOgD6q5AF5kqnFADmcHXQA2qgCYAKDchfHOWbumUUdMueR0AI28KcicwDlIAdzVCZFiAZXZo5AA5Ujk6TmIof00wAEoCZ1cTT29fWU4A4IpQiHCpGFJFWKJYgCU4ZsU0jM4snLzYoo0CjQmIOzg6NjgGRQYHcooiUm8vVbnWVmqIAsQSl047VhRrTlYKYCuGAF1DZGA7o+QIFG4RIwAGSddkAACUj8CjgWBmdDgsleQOkVUU4MUlGWEE2WEiUXGEH+01mOgcB1e-wg5GspBy1j4pyJrhJEDJFLeNJcAGJkAkoL0KOw4MgAJIAEWQdCEyCaLSglOsuXmzKpjxMJMy2Vyex0GKc2P+2pcdFi6WVQz2yBAEAAvm1kHZlAxVeQDOkIEpkMQyaxLLV6gYAGKS91yrE646nLDaaiOE6BoPYgDURgAjH9XLCQQiIVCKDDgfCwXAkRQUWjxYooy5cch8YStTq6QzJVTWHKBg3DtWgy5Ff1BnaIDpi3BliHBOgCVjJtpHuIR9o9JwiO6FvMsXEwBRcOgEChV3AAB4UMBmu5AA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -95,5 +95,5 @@ See Also: [Modal messages](../../layout/modal/index.qmd) provide a similar, but 
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

@@ -219,10 +219,10 @@ listing:
       height: 350
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -251,5 +251,5 @@ See also [Data Grids](../data-grid/index.qmd)
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

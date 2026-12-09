@@ -49,10 +49,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZOqASzIgGdl2Z0pBhT5cA+twBuAcwA6ERs2TcAFuwi4+AoSICCmIgzhRiFdpLiHqAEzgMiAV3bz5GdGKfIAvMic4o0nBidOwAHnDWABTyyLG+7FjEUAxRMXHpfkkpYirGtgzREOnFcbJgACKkxA7wlMgAotbsFEJlBGklGQktpAA2AEbJhZ0j8Vg9A8li6ugOFGL9cy0Qw6Nr7NZeZdxQFm0da529UP1wvVtgAMq7cPtFhyOc5F5PEBIy0WB0vaSYuAC0TW4AGsygBKdr3B6xCEHB5QXrsaQQC4MJEqCh3B6wqHFHEjTLJawLUjWXCrNZ+GZzMQmMzkBZLcifFrSaS9IJAk4c6xtZBlAAqpDZHOQ1wsyAAQkyipcKFAqODIQ8qRBZvM6ewGYsKMsWcL2UFXnzBQbRQBJLhKuGdPykObqsRUUIUT7ceUUBzca249L4zp0By9XoSYhGaheAUMByWA5g+TxiAuCC2OjKOwWArUihEe0UdVEbhwbjcLUQMGIA4AASMmosWDgdDocFM1drpnMcAbFkokWz4zNnPYO36PMT6VTyDEkQrNtiAGJkEKRXBkKcKAB3ODUZDUbkRZBQFPILmjiJz5DVBhGShiYiI4jA7x8NVzAcrsSnnkzi-Dz-D-drGfK8b3me9OCfABSZAACZvB8ABGC8-AcdBrAVIIJkGBhplfeYdT1C90m2G4sUOL8Ihebh-xHHllUOY5TnOMpxVXSJygAs9rHjMA+DTP8KKAs4i35K5SMIC9EzbYwO3rRtm1bXEaxksw5J7V1+1ZQ1pi4cc4knadZ19OJF2XQ01zgTdtyKTdSBPdgmzsagRFeb1jNiEDnLvB8nx8TTBx05k9JKBzLwca8vPAx9kGguCvEQyt3OKFC0Iwp1SD6bDcMdAjmSIzoSL2CSkseLgXnEKRpE+axSA3CAfigXkwH9aFkEYs4LkqOqGqa+i1mC4phLgRKVQSVD0KodLMqmbNGV1PKSoKsAdiKvroVecqGUqz5vl+PBAWHUFmrWh52uYsTVvymFk3SZSUzscY4BdA5J3dBUvRnEbOiMT0GCKOgWJuNcZUvHyDxAfsVrgGcAF9kDMeBvTAZNXEwZ99HQSI3A8dhCwzOxE0IVAKFwdAEBQMBnQoMAYYAXSAA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -89,7 +89,7 @@ Use [`ui.update_toolbar_input_button()`](https://shiny.posit.co/py/api/ui.update
 - You cannot add/remove a `border` or `tooltip` after creation
 - Use [`ui.update_tooltip()`](https://shiny.posit.co/py/api/ui.update_tooltip.html) to update tooltip text
 
-:::{#variations-update-buttons}
+::: {#variations-update-buttons}
 :::
 
 ### Accessibility

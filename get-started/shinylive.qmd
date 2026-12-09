@@ -101,7 +101,7 @@ Sharing via GitHub gist may not be appropriate for all use cases, because the Gi
 
 If you are using GitHub gist for sharing, you can see your remaining requests at [https://api.github.com/rate_limit](https://api.github.com/rate_limit).
 
-:::{.callout-note}
+::: {.callout-note}
 The GitHub API has a much higher rate limit if the end user is authenticated, but Shinylive currently does not support authenticating with GitHub.
 :::
 
@@ -184,7 +184,7 @@ python3 -m http.server --directory site 8008
 
 This will serve the files in the `site` directory on port 8008. Then point your browser at http://localhost:8008/. You can also see the application with an online editor by pointing your browser at http://localhost:8008/edit/. (Note that any changes to the files there are ephemeral---they won't be saved to disk.)
 
-:::{.callout-note}
+::: {.callout-note}
 To run a Shinylive application, the files must be served with a web server; simply pointing your browser to the files on disk will not work. This is because security restrictions in web browsers require some assets to be retrieved from a web server instead of from disk.
 :::
 
@@ -201,7 +201,7 @@ The `site/shinylive/pyodide/` directory will contain a Pyodide distribution cont
 * Run `uvx shinylive export myapp site --full-shinylive`. This will cause it to include all of the Python packages from the Shinylive distribution.
 
 
-:::{.callout-note}
+::: {.callout-note}
 The Shinylive distribution is under rapid development, and the files in the distribution will change. The `shinylive export` command automatically downloads and caches a a copy of the Shinylive distribution on your computer. To make sure you are up to date, run:
 
 ```bash
@@ -245,7 +245,19 @@ info = repodata["info"]
 packages = repodata["packages"]
 ```
 
-The Shinylive distribution includes packages from Pyodide `{python} info["version"]`, as well as some additional Shiny-related packages. See [this page](https://pyodide.org/en/`{python} info["version"]`/usage/packages-in-pyodide.html) for a list of packages included in Pyodide.
+```{python}
+#| echo: false
+#| output: asis
+
+# Written by a cell, not inline code: Quarto 2 does not allow inline code in a link.
+pyodide_version = info["version"]
+print(
+    f"The Shinylive distribution includes packages from Pyodide {pyodide_version}, "
+    "as well as some additional Shiny-related packages. "
+    f"See [this page](https://pyodide.org/en/{pyodide_version}/usage/packages-in-pyodide.html) "
+    "for a list of packages included in Pyodide."
+)
+```
 
 Shinylive includes the following packages. Most are part of the Pyodide distribution, and a few of them are added by Shinylive.
 

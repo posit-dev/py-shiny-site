@@ -11,7 +11,7 @@ callout-appearance: simple
 In this article, you'll learn how to stream markdown/HTML content into your app via `MarkdownStream()`.
 This component is general purpose, but it's particularly useful in a generative AI setting where displaying markdown strings _as it's being generated_ is a common requirement.
 
-Compared to [the `Chat()` component](genai-chatbots.qmd), `MarkdownStream()`'s API is simpler and focuses solely on a streaming display without the conversational UI elements.
+Compared to [the `Chat()` component](genai-chatbots.qmd), `MarkdownStream()`’s API is simpler and focuses solely on a streaming display without the conversational UI elements.
 The possible experiences you can create around `MarkdownStream()` are vast, but as we'll see shortly, a common pattern is populate a LLM prompt template based on user input.
 
 <!-- TODO: rework this to be a quick start that utilizes templates -->
@@ -69,7 +69,7 @@ uvx shiny create --template stream-ai-langchain
 
 ### Other
 
-`chatlas`'s supports a [wide variety](https://posit-dev.github.io/chatlas/#model-providers) of LLM providers including Vertex, Snowflake, Groq, Perplexity, and more.
+`chatlas`’s supports a [wide variety](https://posit-dev.github.io/chatlas/#model-providers) of LLM providers including Vertex, Snowflake, Groq, Perplexity, and more.
 In this case, you can start from any template and swap out the `chat_client` with the relevant chat constructor (e.g., `ChatVertex()`).
 
 ### Help me choose!
@@ -406,7 +406,7 @@ This can be disabled by setting `auto_scroll=False` when creating the UI element
 
 ## Non-blocking streams
 
-[Similar to `Chat()`](genai-chatbots.qmd#non-blocking-streams)'s `.append_message_stream()`, `MarkdownStream()`'s `.stream()` launches a non-blocking [extended task](https://shiny.posit.co/py/docs/nonblocking.html).
+[Similar to `Chat()`](genai-chatbots.qmd#non-blocking-streams)'s `.append_message_stream()`, `MarkdownStream()`’s `.stream()` launches a non-blocking [extended task](https://shiny.posit.co/py/docs/nonblocking.html).
 This allows the app to be responsive while the AI generates the response, even when multiple concurrent users are on a single Python process.
 
 A few other benefits of an extended task is that they make it easy to:

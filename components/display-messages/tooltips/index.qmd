@@ -49,10 +49,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZAZwAsBLCXZTmdKQYVkAQUxEGcKMQqcAbnCIBXTgB0IGjOgD6q5AF5kqnFADmcHXQA2qgCYAKDchfHOWCqVLW56JxFdAtyxudGUKHRk5ch0AI3DPCCcwWIpNQmQ1MFFkeIpE5AB3Tgp2ZChkT29fLIBKAmcglyyc+FZWczgshoCmvjsDLNSIHSqfTnRuxqb0axk4eEpBsAZOM3YKKd6Xeung0PDRuAAPCmSx3x0YVjNuzLAAFS9x9GQ2jos7rIBhdigICxvOAAQjqWCgdjsOmIc3ayRgFAAtAAWOo9WoaTEQOxwOhsOAMRQMBwHChEUjhMJk-HtTjkWqIPYAASkUQUcCwuLocFkzNZsnZnMUlBJECpHmel2uZgx22QOLxynQdigVFGkomVxuDgZe0CJiVKrVFwmyWG6uqEzupIllt00p1RA4pEKBgeDGUcFlWO0hjEmAc2j0nCdBKJsoyYAouHQCBQUZOFDAAF8ALpAA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -105,5 +105,5 @@ See Also: [Modal messages](../../layout/modal/index.qmd) and [notications](../no
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

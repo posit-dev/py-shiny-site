@@ -48,10 +48,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZAZwAsBLCXZTmdKQYVkAQUxEArpwA6EORnQB9acgC8yaTigBzOEugA3AEZQGACjnJrmzliNLW6KMTgWAlEQDEyADy+rGy0HMkomABtzLW50SQolABMzAGslGFIEuHN3T2Qff0DrCk4KcLg1GTAAERTkdMy2AHcS4nY+CGQjUwZKuXc5OUy6NjdDN3MYuKJSONiKIlY4VlZOcndEQuRnZYHoTHUxTHNFFU4F0bd+iEJUClx0BBQwKgAPCjAAXwBdIA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -72,5 +72,5 @@ The value of an input component is accessible as a reactive value within the `se
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

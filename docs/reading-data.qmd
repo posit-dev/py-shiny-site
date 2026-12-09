@@ -89,7 +89,7 @@ import polars as pl
 dat = pl.read_parquet("s3://bucket/yourfile.parquet")
 ```
 
-For more, see Polars' [cloud storage documentation](https://docs.pola.rs/user-guide/io/cloud-storage/).
+For more, see Polars’ [cloud storage documentation](https://docs.pola.rs/user-guide/io/cloud-storage/).
 
 ### Performance tips
 
@@ -131,7 +131,7 @@ Some datasets are too costly to read into memory when an app first loads. In thi
 
 ### From a file
 
-A fantastic tool for lazily reading data from a file is [Polars' Lazy API](https://docs.pola.rs/user-guide/lazy/). This way, you can write data manipulations and only perform them when you need to `.collect()` results. This looks something roughly like this:
+A fantastic tool for lazily reading data from a file is [Polars’ Lazy API](https://docs.pola.rs/user-guide/lazy/). This way, you can write data manipulations and only perform them when you need to `.collect()` results. This looks something roughly like this:
 
 ```python
 import polars as pl
@@ -160,12 +160,12 @@ dat = pl.scan_parquet(source).filter("your filter here").collect()
 ```
 :::
 
-If you have a choice, we recommend using Polars' Lazy API over running queries against a database, as it is often simpler and faster. That said, there are certainly cases where a database is more appropriate or necessary.
+If you have a choice, we recommend using Polars’ Lazy API over running queries against a database, as it is often simpler and faster. That said, there are certainly cases where a database is more appropriate or necessary.
 
 
 ### From a database
 
-Some fantastic tools for lazy loading data from a database are [Ibis](https://ibis-project.org/) and [SQLAlchemy](https://www.sqlalchemy.org/). With these tools, you can connect to practically any database and express data manipulations in Python (or SQL with SQLAlchemy). Your data manipulations are only executed when you call `.execute()`, similar to Polars' `.collect()`.
+Some fantastic tools for lazy loading data from a database are [Ibis](https://ibis-project.org/) and [SQLAlchemy](https://www.sqlalchemy.org/). With these tools, you can connect to practically any database and express data manipulations in Python (or SQL with SQLAlchemy). Your data manipulations are only executed when you call `.execute()`, similar to Polars’ `.collect()`.
 
 When using these tools, it's important to explicitly open and close the database connection to avoid connection leaks.
 

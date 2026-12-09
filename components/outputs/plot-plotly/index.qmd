@@ -55,10 +55,10 @@ listing:
       height: 720
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -102,5 +102,5 @@ You can use a Plotly figure as an input widget, collecting the locations of user
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

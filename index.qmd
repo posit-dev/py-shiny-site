@@ -14,9 +14,9 @@ format:
 repo-actions: false
 ---
 
-::::{.column-screen .mx-auto .pt-0 .mt-0 .pt-xl-5  style="max-width: 1500px;"}
-:::{.grid}
-:::{.g-col-12 .g-col-xl-6 .hero-text .pt-5 .pt-md-4 .px-3 .px-md-5 .pe-xl-0}
+:::: {.column-screen .mx-auto .pt-0 .mt-0 .pt-xl-5  style="max-width: 1500px;"}
+::: {.grid}
+::: {.g-col-12 .g-col-xl-6 .hero-text .pt-5 .pt-md-4 .px-3 .px-md-5 .pe-xl-0}
 
 <div class="gradient-text display-1 fw-bolder" style="letter-spacing: -3px;">
 Reactive data & AI&nbsp;apps in pure Python
@@ -33,7 +33,7 @@ Elegant, efficient, and ready for production
 
 
 :::
-:::{.g-col-12 .g-col-md-10 .g-start-md-2 .g-start-xl-0  .g-col-xl-6 .hero-carousel .mb-5}
+::: {.g-col-12 .g-col-md-10 .g-start-md-2 .g-start-xl-0  .g-col-xl-6 .hero-carousel .mb-5}
 ```{=html}
 <div id="carouselExampleCaptions" class="carousel carousel-dark carousel-fade slide" data-bs-ride="carousel">
   <div class="carousel-indicators">
@@ -114,9 +114,9 @@ Elegant, efficient, and ready for production
 ::::
 
 
-::::{.column-screen-inset .py-5 .mt-5 .mb-4 .mx-auto style="max-width:1200px;"}
-:::{.grid}
-:::{.g-col-12 .g-col-md-4 .feature-section .mx-3}
+:::: {.column-screen-inset .py-5 .mt-5 .mb-4 .mx-auto style="max-width:1200px;"}
+::: {.grid}
+::: {.g-col-12 .g-col-md-4 .feature-section .mx-3}
 
 ### Reactive
 
@@ -125,7 +125,7 @@ Rather than requiring callback functions and state variables, Shiny automaticall
 This allows you to focus on delivering insights instead of troubleshooting execution issues.
 
 :::
-:::{.g-col-12 .g-col-md-4 .feature-section .mx-3}
+::: {.g-col-12 .g-col-md-4 .feature-section .mx-3}
 
 ### Efficient
 
@@ -133,7 +133,7 @@ Shiny uses a reactive execution engine to minimize rerendering of your applicati
 Outputs are rendered on-demand and only when their upstream components change, which means that Shiny can support everything from the simplest dashboard to full-featured web apps.
 
 :::
-:::{.g-col-12 .g-col-md-4 .feature-section .mx-3}
+::: {.g-col-12 .g-col-md-4 .feature-section .mx-3}
 
 ### Robust
 Shiny is built atop the modern Python web stack, leveraging [Starlette](https://starlette.dev/) and [asyncio](https://docs.python.org/3/library/asyncio.html) for robust web applications.
@@ -143,7 +143,7 @@ It offers full support for [CSS](docs/ui-customize.html) and [JavaScript](docs/c
 ::::
 
 
-:::::: {.column-screen .py-5 .bg-dark-blue .mb-0 .px-3 .px-md-5 #install}
+:::::: {#install .column-screen .py-5 .bg-dark-blue .mb-0 .px-3 .px-md-5}
 
 ::::: {.column-body .d-flex .justify-content-center}
 
@@ -151,9 +151,9 @@ It offers full support for [CSS](docs/ui-customize.html) and [JavaScript](docs/c
 
 ## Getting started with Shiny is easy:
 
-:::{.big-number-container .pt-3}
+::: {.big-number-container .pt-3}
 <p class="mb-0 big-number white">1</p>
-:::{.code_container .homepage-code .w-100}
+::: {.code_container .homepage-code .w-100}
 ```{python}
 #| eval: false
 uv pip install shiny
@@ -161,9 +161,9 @@ uv pip install shiny
 :::
 :::
 
-:::{.big-number-container}
+::: {.big-number-container}
 <p class="mb-0 big-number white">2</p>
-:::{.code_container .homepage-code .w-100}
+::: {.code_container .homepage-code .w-100}
 ```{python}
 #| eval: false
 uvx shiny create --template dashboard-tips
@@ -171,9 +171,9 @@ uvx shiny create --template dashboard-tips
 :::
 :::
 
-:::{.big-number-container}
+::: {.big-number-container}
 <p class="mb-0 big-number white">3</p>
-:::{.code_container .homepage-code .w-100 .ps-3}
+::: {.code_container .homepage-code .w-100 .ps-3}
 <p class="mb-0">Use [your data](https://www.youtube.com/watch?v=ou-09NHcH5w){.white} and make the layout [your own](docs/user-interfaces.qmd){.white}.</p>
 :::
 :::
@@ -186,6 +186,7 @@ uvx shiny create --template dashboard-tips
 
 ::::: {.column-screen .hero-image .pt-4 .pb-5 style="margin-top:0px;max-width:1600px;"}
 ::: {.hello-output .g-col-12 .g-col-xl-12}
+```{=html}
 <iframe
   src="https://gallery.shinyapps.io/template-dashboard-tips1/"
   frameborder="0"
@@ -203,6 +204,7 @@ uvx shiny create --template dashboard-tips
   }
 }
 </style>
+```
 :::
 :::
 

@@ -55,10 +55,10 @@ listing:
       height: 720
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -111,5 +111,5 @@ You can use a plot as an input widget, collecting the locations of user clicks, 
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

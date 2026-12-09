@@ -55,10 +55,10 @@ listing:
     image: thumbnail.png
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -84,5 +84,5 @@ See also: [Select (Single)](../select-single/index.qmd) and [Selectize (Multiple
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

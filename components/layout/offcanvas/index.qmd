@@ -90,10 +90,10 @@ listing:
       shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQDMAnUmZAZwAsBLCXZTmdKQYVkAQUxEAkhHQBXCqyIB5eXIVEAynFatO5IgzhRiFTgDc4RWZwA6EOxnQB9a8gC8yazigBzOE7oAG2sAEwAKO2Qoz04sbjUnY1NyJwAjeQpyCLAOUgB3G0JkQo12fOR0KAg4QMKASgI7OrsWiBC4OjY4BgsGMPj5FGk1RWRSVUHkFQoRolZtXXIULR09CDrESOiAAUMk8zgsDro4Ey2o3aMTA6OLSn6ZeSxcvOaIaOR2zqcwjfOPmLPMp5JykOh0YhVMxQVhhKIAYmQAB4kf8AdEvGCIVCYRF3uiCVEvOhsgAVLisCpVGrIPIw5DEPZUELIVK8CjsOBdHrdIgQUgiDlcgCqkiw9Ua+MJ6NMFECcDcJW6vSp1VqhDR0qi6ECxjg8EoirA8roFEKkq16M4ISN8x5DCclTV5s16LehLerUc7jEmDCjhcnDmyu6bjtvTeRTAFFw6AQKGjcAAHhQwABfAC6QA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -142,5 +142,5 @@ See Also: a [sidebar](/layouts/sidebars/index.qmd) holds secondary content perma
 
 ## Variations
 
-:::{#variations}
+::: {#variations}
 :::

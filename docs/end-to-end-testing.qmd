@@ -24,7 +24,7 @@ Imagine you've built a beautiful, interactive Shiny app.  You want to make sure 
 
 ### Introducing Playwright: A Comprehensive Automated Testing Solution for Web Applications
 
-***Playwright*** is a robust, open-source automation framework developed by Microsoft that enables programmatic control of web browsers. This tool provides developers with the capability to automate interactions with web applications across Chrome, Firefox, and Safari, simulating user behavior in a controlled, reproducible environment.
+_**Playwright**_ is a robust, open-source automation framework developed by Microsoft that enables programmatic control of web browsers. This tool provides developers with the capability to automate interactions with web applications across Chrome, Firefox, and Safari, simulating user behavior in a controlled, reproducible environment.
 
 **Why Playwright is perfect for Shiny:**
 
@@ -66,7 +66,7 @@ def txt():
 
 ```
 
-3.  **What this app does:** This app displays a slider (labeled "N") that goes from 0 to 100.  Below the slider, it shows the text "n*2 is \[value]", where \[value] is twice the current slider value.
+3.  **What this app does:** This app displays a slider (labeled "N") that goes from 0 to 100.  Below the slider, it shows the text "n\*2 is \[value\]", where \[value\] is twice the current slider value.
 
 #### Step 2:  What Are We Testing?
 
@@ -74,7 +74,7 @@ Our goal is to write a test that does the following:
 
 1.  **Opens the app:**  Starts the Shiny app in a browser.
 2.  **Moves the slider:**  Sets the slider to a specific value (*55* in this case).
-3.  **Checks the output:**  Verifies that the text below the slider displays the correct result ("n*2 is 110").
+3.  **Checks the output:**  Verifies that the text below the slider displays the correct result ("n\*2 is 110").
 
 #### Step 3:  Write Your First Test!
 

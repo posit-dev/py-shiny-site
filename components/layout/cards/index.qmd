@@ -111,10 +111,10 @@ listing:
     shinylive: https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQEsZ1SAnC5dKCAEygGdk+7LgB0IAM2akYyXgAs6EXMgZNWyAIKYizOFGIU6ANzjbqXOMyIBXOqNEBiZAGEdUKgJkwoAG2-Ix3qQA7hbIPBR8cBSiAcEW-AC8QlgAIm5QAGLMsHAAFCCiyEXIwmCxIcylKMClAEqkvHClRKUAKlbedOjNJWBpdLy4PaUA8szE8iKEvQAydN5D06UAylbigRXDYABqdKTeUVsACqSYiwC6BIXFpbzocMR0cLxVyDVg9bxQW+2dHFsAITgvgGWzGEzoPGIuiaSzAc06VhgWwAEsC6JwKLIrC84bt9t84UcMFBjJUwJdrkVSmRAuTqnU4FMWmAAJrAjZbADq8ioxyszHQB2OCgA1lt2b5gvzBcK4bUmaVKRBir17hFvAB9A4QADmWNewAArFgAExEADMWAAHERTVgAIxEABsWAtRAALFgjURrY67TbLd7lQBfACUdmgmE1NmQSRsOCgurgmoCNi4uSpyATxCgzAzWdVObzXE1sl05mYmbAGQ2oTSEWQAFEAB5ClgWUphq4q1XFBPeKC4UhWCia3iQuAAIzzmd7fb7CYn5hnVcLC8XdCwCnQo-HwIeFDnG5PfZp+xYqfmVHJPdP996GWvoSnSlpLGa64fxXe6l8WwVZleklTk4R5Og+SJAUhVhFkjjFJU72-Ypuy-U8Ex3PdeE6Stq0kIJcRZeoCOQChSBkWRpWmJ1kFtZAjVQ+dkIwiBdzHPQDHITUp1HMiIDw55DnlQTojARjv3Eh9i3zbjSC4XBj2QooExHCg2M1cIoFTbJ4GrcoLE1CIpzlST71MvtzNVMQOi1XhiB0agElaZgrBMNDyzoXVZAoBJSgtI0AAZ0BbT8mIjCBwsjcwxBkCwyVyTCKCIVS2KIRpeAncgw0QLMAAEdG4CwsE07ScizaL-DrZhDKgYy8mytDHCfbwb2QV9kHfSomNVOgYsSrBOqvFqLFyMM4ySUo-28Ko0NVLgYqSfTmBebrimBRoctWhd5rjSq4mW4Alt4d5OqVcblFY0cBovaqxGfKsw3OSMT0cOYYAg5B8JWk8dAoAUVXmrByygDN+q+0bIqY-LdH0Iw4CwOAxDEQ88tcWHjAR4xKASy6KCwHRGgocK5sR5BNVGzaTwTKx0HCFNGgOfRq0Gu7htvWLGaoLhfLAKauzQ6nabcemcJG0ovp6QwfFchIGMjUQMHQXbNHQXJFZjOg0riixwumMAKFwe5aH1uAWwoMAQ3OIA
 ---
 
-:::{#example}
+::: {#example}
 :::
 
-:::{#relevant-functions}
+::: {#relevant-functions}
 :::
 
 ## Details
@@ -142,28 +142,28 @@ Use `full_screen=True` to add an icon that expands the card to fill the browser 
 
 Cards support filling layouts where outputs automatically resize to fit the available space. When a fill item like `ui.output_plot()` appears as a direct child of a `ui.card_body()`, it resizes to match the card's height. For example, setting `height="250px"` on a card reduces the plot's height from its default 400px to approximately 200px. When expanded to full-screen, the plot grows to match the card's new size.
 
-:::{#variation-filling-plot}
+::: {#variation-filling-plot}
 :::
 
 ### Tabbed card {#tabbed-card}
 
 Use `ui.navset_card_underline()` inside a card to create tabbed content.
 
-:::{#variation-tabbed-card}
+::: {#variation-tabbed-card}
 :::
 
 ### Card with sidebar {#card-sidebar}
 
 Use `ui.layout_sidebar()` inside a card to create a card with a sidebar layout. This pattern is useful for cards that need input controls or filters alongside their main content.
 
-:::{#variation-card-sidebar}
+::: {#variation-card-sidebar}
 :::
 
 ### Multiple cards
 
 Use `ui.layout_columns()` to arrange multiple cards in a multi-column layout. Cards in the same row automatically share the same height. See the variations below for examples of multiple-card layouts.
 
-:::{#variation-multiple-cards}
+::: {#variation-multiple-cards}
 :::
 
 ### Toolbars in cards
@@ -172,5 +172,5 @@ Add toolbars to card headers and footers to provide interactive controls. Use `u
 
 By default, toolbars align to the right. Set `align="left"` to position controls on the left side instead. Use `ui.toolbar_spacer()` and `ui.toolbar_divider()` to manipulate toolbar visual spacing.
 
-:::{#variation-toolbar-header-footer}
+::: {#variation-toolbar-header-footer}
 :::
