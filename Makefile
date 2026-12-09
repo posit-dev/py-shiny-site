@@ -108,6 +108,12 @@ test-site-links-checker: $(PYBIN)
 test-api-anchors: $(PYBIN)
 	$(UVRUN) pytest scripts/test_api_anchors.py -n0
 
+# Renders a one-page project with q2 to check the vendored shinylive and
+# interlinks filters. Needs the shinylive web assets.
+.PHONY: test-quarto2-filters
+test-quarto2-filters: $(PYBIN) shinylive-assets
+	$(UVRUN) pytest scripts/test_quarto2_filters.py -n0
+
 ## Serve existing _build without full re-render (fast preview; run `make site` or `make site-parallel` first)
 .PHONY: serve-fast
 serve-fast: $(PYBIN) install-quarto
@@ -173,16 +179,20 @@ submodules-pull:
 
 _extensions/quarto-ext/shinylive: install-quarto
 	${QUARTO_PATH} add --no-prompt quarto-ext/shinylive
-	@echo "🔹 Re-applying shinylive render-cache patch"
-	@if git apply --reverse --check scripts/patches/shinylive-cache.patch > /dev/null 2>&1; then \
-		echo "   Patch already applied; skipping."; \
+	@# Order matters: the Quarto 2 patch is a diff against the cache-patched file,
+	@# so it being applied means both are.
+	@if git apply --reverse --check scripts/patches/shinylive-quarto2.patch > /dev/null 2>&1; then \
+		echo "🔹 shinylive patches already applied; skipping."; \
 	else \
-		git apply scripts/patches/shinylive-cache.patch || \
-		(echo "❌ scripts/patches/shinylive-cache.patch no longer applies." ; \
-		 echo "   Upstream quarto-ext/shinylive changed. Re-port the cache patch" ; \
-		 echo "   (see the header of scripts/patches/shinylive-cache.patch)" ; \
-		 echo "   or delete the patch if upstream now ships its own caching." ; \
-		 exit 1) ; \
+		for patch in scripts/patches/shinylive-cache.patch scripts/patches/shinylive-quarto2.patch; do \
+			echo "🔹 Applying $$patch"; \
+			if ! git apply $$patch; then \
+				echo "❌ $$patch no longer applies."; \
+				echo "   Upstream quarto-ext/shinylive changed. Re-port it (see the header of"; \
+				echo "   $$patch), or delete it if upstream now does the same."; \
+				exit 1; \
+			fi; \
+		done; \
 	fi
 _extensions/shafayetShafee/line-highlight: install-quarto
 	${QUARTO_PATH} add --no-prompt shafayetShafee/line-highlight
@@ -197,7 +207,21 @@ quarto-extensions: _extensions/quarto-ext/shinylive _extensions/shafayetShafee/l
 # Install python build dependencies
 .PHONY: deps
 deps: $(PYBIN)
-	uv pip install -r requirements.txt
+	@# Retried: building the `quarto2` wheel downloads q2 from a GitHub release
+	@# (via urllib, no retries), which github.com throttles when many CI jobs ask
+	@# at once. uv caches the built wheel, so this is a no-op after the first build.
+	@for attempt in 1 2 3 4 5; do \
+		if uv pip install -r requirements.txt; then \
+			break; \
+		fi; \
+		if [ "$$attempt" = 5 ]; then \
+			echo "❌ uv pip install failed after 5 attempts" >&2; \
+			exit 1; \
+		fi; \
+		delay=$$((attempt * 5)); \
+		echo "⚠️  uv pip install failed (attempt $$attempt/5); retrying in $${delay}s" >&2; \
+		sleep $$delay; \
+	done
 	cd py-shiny && $(UVRUN) make ci-install-docs
 
 
