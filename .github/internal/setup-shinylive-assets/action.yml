@@ -15,7 +15,8 @@ outputs:
 runs:
   using: composite
   steps:
-    # Keyed on requirements.txt, which pins the shinylive version (same input as
+    # Keyed on requirements.txt and shinylive-assets-version, which pin the
+    # shinylive package and its web assets (same inputs as
     # the render cache in site.yml). Caching this keeps 10 site shards from each
     # re-downloading the bundle and hitting github.com's release-asset
     # throttling, which is what breaks the download in the first place.
@@ -24,7 +25,7 @@ runs:
       uses: actions/cache/restore@v6
       with:
         path: ~/.cache/shinylive
-        key: shinylive-assets-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+        key: shinylive-assets-${{ runner.os }}-${{ hashFiles('requirements.txt', 'shinylive-assets-version') }}
 
     # A no-op (~0.1 s) on a cache hit; on a miss this downloads the bundle,
     # retrying with backoff (see the Makefile target).
