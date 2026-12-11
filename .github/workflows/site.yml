@@ -30,9 +30,9 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: .quarto/shinylive-cache
-          key: shinylive-cache-${{ hashFiles('requirements.txt') }}-${{ github.run_id }}
+          key: shinylive-cache-${{ hashFiles('requirements.txt', 'shinylive-assets-version') }}-${{ github.run_id }}
           restore-keys: |
-            shinylive-cache-${{ hashFiles('requirements.txt') }}-
+            shinylive-cache-${{ hashFiles('requirements.txt', 'shinylive-assets-version') }}-
       - name: Record restored shinylive cache state
         id: shinylive-cache-state
         run: echo "hash=${{ hashFiles('.quarto/shinylive-cache/**') }}" >> "$GITHUB_OUTPUT"
@@ -86,7 +86,7 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .quarto/shinylive-cache
-          key: shinylive-cache-${{ hashFiles('requirements.txt') }}-${{ github.run_id }}-${{ matrix.shard }}
+          key: shinylive-cache-${{ hashFiles('requirements.txt', 'shinylive-assets-version') }}-${{ github.run_id }}-${{ matrix.shard }}
 
   # Merges the shard artifacts into the whole site and republishes it as a single
   # artifact.

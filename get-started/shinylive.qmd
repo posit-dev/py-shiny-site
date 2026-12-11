@@ -236,16 +236,22 @@ It is also possible to use other Python packages, provided that they are package
 ```{python}
 #| echo: false
 
+import json
+
+import shinylive._assets
 import shinylive._deps
 from IPython.display import Markdown
 from tabulate import tabulate
 
 repodata = shinylive._deps._pyodide_lock_data()
-info = repodata["info"]
 packages = repodata["packages"]
+# Pyodide 314's lock no longer names its version; its package.json does.
+pyodide_version = repodata["info"].get("version") or json.loads(
+    (shinylive._assets.pyodide_lock_json_file().parent / "package.json").read_text()
+)["version"]
 ```
 
-The Shinylive distribution includes packages from Pyodide `{python} info["version"]`, as well as some additional Shiny-related packages. See [this page](https://pyodide.org/en/`{python} info["version"]`/usage/packages-in-pyodide.html) for a list of packages included in Pyodide.
+The Shinylive distribution includes packages from Pyodide `{python} pyodide_version`, as well as some additional Shiny-related packages. See [this page](https://pyodide.org/en/`{python} pyodide_version`/usage/packages-in-pyodide.html) for a list of packages included in Pyodide.
 
 Shinylive includes the following packages. Most are part of the Pyodide distribution, and a few of them are added by Shinylive.
 

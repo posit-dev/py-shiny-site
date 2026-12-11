@@ -10,6 +10,14 @@ PIP3 ?= pip3
 UVRUN ?= uv run --no-project
 
 QUARTO_VERSION ?= 1.9.36
+
+# The exact Shinylive web assets the site is built with, so its embedded apps run
+# a known shiny. shinylive (py-shinylive) reads SHINYLIVE_ASSETS_VERSION; without
+# it, shinylive uses the newest release in its series, checked at most daily, so
+# a cached download could keep an older release. Bump the file with each assets
+# release; CI caches are keyed on it.
+SHINYLIVE_ASSETS_VERSION ?= $(shell cat shinylive-assets-version)
+export SHINYLIVE_ASSETS_VERSION
 QUARTO_PATH ?= ~/.local/share/qvm/versions/v${QUARTO_VERSION}/bin/quarto
 
 # Any targets that depend on $(VENV) or $(PYBIN) will cause the venv to be
