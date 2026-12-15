@@ -7,7 +7,7 @@ import random
 
 from ipyleaflet import GeoJSON, Map, Marker  # <<
 from shiny import App, ui
-from shinywidgets import output_widget, render_widget  # <<
+from shinywidgets import output_widget, render_ipyleaflet  # <<
 
 here = pathlib.Path(__file__)
 with open(here.parent / "europe_110.geo.json", "r") as f:
@@ -28,7 +28,7 @@ app_ui = ui.page_fluid(
 
 
 def server(input, output, session):
-    @render_widget  # <<
+    @render_ipyleaflet  # <<
     def map():
         map = Map(center=(50.6252978589571, 0.34580993652344), zoom=3)  # <<
 

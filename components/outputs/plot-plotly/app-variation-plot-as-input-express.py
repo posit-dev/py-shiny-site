@@ -1,57 +1,42 @@
 import plotly.express as px
-import plotly.graph_objects as go
 from palmerpenguins import load_penguins
-from plotly.callbacks import Points
-from shiny import reactive
-from shiny.express import input, render, ui
-from shiny.ui import output_code, output_plot
+from shiny.express import render
 from shinywidgets import render_plotly
 
-penguins = load_penguins()
+penguins = load_penguins().dropna().reset_index(drop=True)
 
 
-@render_plotly  # <<
-def plot():  # <<
+@render_plotly(listen_to=["selected_rows"])  # <<
+def plot():
     fig = px.scatter(
-        data_frame=penguins, x="body_mass_g", y="bill_length_mm"
-    ).update_layout(
-        yaxis_title="Bill Length (mm)",
-        xaxis_title="Body Mass (g)",
+        penguins,
+        x="body_mass_g",
+        y="bill_length_mm",
+        color="species",
+        custom_data=[penguins.index],  # <<
     )
-    # Need to create a FigureWidget() for on_click to work
-    w = go.FigureWidget(fig.data, fig.layout) # <<
-    w.data[0].on_click(on_point_click) # <<
-    w.data[0].on_hover(on_point_hover) # <<
-    w.data[0].on_selection(on_point_selection) # <<
-    return w # <<
+    return fig.update_layout(
+        dragmode="select",
+        xaxis_title="Body Mass (g)",
+        yaxis_title="Bill Length (mm)",
+    )
 
 
-# Capture the clicked point in a reactive value
-click_reactive = reactive.value() # <<
-hover_reactive = reactive.value() # <<
-selection_reactive = reactive.value() # <<
-
-def on_point_click(trace, points, state): # <<
-    click_reactive.set(points) # <<
-
-def on_point_hover(trace, points, state): # <<
-    hover_reactive.set(points) # <<
-
-def on_point_selection(trace, points, state): # <<
-    selection_reactive.set(points) # <<
+"Clicked point"
 
 
-"Click info"
 @render.code
 def click_info():
-    return str(click_reactive.get())
+    point = plot.clicked()  # <<
+    if point is None:
+        return "Click a point to see its values."
+    x, y = point.iloc[0][["x", "y"]]
+    return f"Body mass: {x} g\nBill length: {y} mm"
 
-"Hover info"
-@render.code
-def hover_info():
-    return str(hover_reactive.get())
 
-"Selection info (use box or lasso select)"
-@render.code
-def selection_info():
-    return str(selection_reactive.get())
+"Selected penguins (drag to select)"
+
+
+@render.data_frame
+def selected():
+    return plot.selected_rows(penguins)  # <<
