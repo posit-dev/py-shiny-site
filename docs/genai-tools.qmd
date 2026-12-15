@@ -363,7 +363,7 @@ def get_current_weather(latitude: float, longitude: float, location_name: str):
 | `show_request` | Whether to show the tool request details (default `True`). |
 | `footer` | Optional HTML content for the card footer. |
 
-Keep in mind that [Shiny UI can be included in messages](genai-chatbots.qmd#interactive-messages), so you can pass any Shiny component to `html` — including [Jupyter Widgets](jupyter-widgets.qmd) like an interactive map:
+Keep in mind that [Shiny UI can be included in messages](genai-chatbots.qmd#interactive-messages), so you can pass any Shiny component to `html` — including [output widgets](output-widgets.qmd) like an interactive map:
 
 
 <details>
