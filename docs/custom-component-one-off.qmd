@@ -3,6 +3,7 @@ title: "Custom JavaScript component"
 ---
 
 In this post, you will learn how to create a custom element and accompanying output binding in Shiny. This is useful if you want to create an output that is not currently in Shiny for your app.
+Before building your own, check whether an [existing widget](output-widgets.qmd) already does what you need.
 
 :::{.callout-note}
 

@@ -1,14 +1,14 @@
 import plotly.express as px
 from palmerpenguins import load_penguins
 from shiny.express import input, ui
-from shinywidgets import render_widget  # <<
+from shinywidgets import render_plotly  # <<
 
 penguins = load_penguins()
 
 ui.input_slider("n", "Number of bins", 1, 100, 20)
 
 
-@render_widget  # <<
+@render_plotly  # <<
 def plot():  # <<
     scatterplot = px.histogram(
         data_frame=penguins,

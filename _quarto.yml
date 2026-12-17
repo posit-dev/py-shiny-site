@@ -295,7 +295,7 @@ website:
         - section: "<span class='emoji-icon'>🎨</span>  __User interfaces__"
           contents:
             - docs/ui-overview.qmd
-            - docs/jupyter-widgets.qmd
+            - docs/output-widgets.qmd
             - docs/ui-dynamic.qmd
             - docs/ui-html.qmd
             - docs/ui-customize.qmd

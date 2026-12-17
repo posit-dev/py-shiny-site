@@ -284,7 +284,7 @@ parses and renders markdown strings, but also renders HTML content.
 ### Interactive content
 
 [Similar to `Chat()`](genai-chatbots.qmd#interactive-messages), `MarkdownStream()` supports interactive content, meaning that content can include Shiny UI elements like [inputs](../components/#inputs), [outputs](../components/#outputs), etc.
-This allows you to collect user input, display rich interactive output (e.g., [Jupyter Widgets](jupyter-widgets.qmd)), or provide additional context (e.g. [tooltips](../components/display-messages/tooltips/index.qmd)) from within the message stream.
+This allows you to collect user input, display rich interactive output (e.g., [charts and maps](output-widgets.qmd)), or provide additional context (e.g. [tooltips](../components/display-messages/tooltips/index.qmd)) from within the message stream.
 
 For a basic example, here's a startup message with an input field:
 
@@ -309,7 +309,7 @@ chat.ui(messages=[welcome])
 ### Interactive tool displays
 
 Probably the most interesting way in which interactive messages can be used is from a custom [tool call](genai-tools.qmd) display.
-For example, you could have a tool that displays a [Data Grid](/components/outputs/data-grid/index.qmd) or [Jupyter Widget](jupyter-widgets.qmd) (e.g., a [plotly](/components/outputs/plot-plotly/index.qmd) graph).
+For example, you could have a tool that displays a [Data Grid](/components/outputs/data-grid/index.qmd) or an [output widget](output-widgets.qmd) like a [Plotly](/components/outputs/plot-plotly/index.qmd) chart.
 :::
 
 

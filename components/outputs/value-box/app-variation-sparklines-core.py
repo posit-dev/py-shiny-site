@@ -22,7 +22,7 @@ app_ui = ui.page_fixed(
 
 
 def server(input, output, session):
-    @sw.render_widget
+    @sw.render_plotly
     def sparkline():
         economics = pd.read_csv(appdir / "economics.csv")
         fig = px.line(economics, x="date", y="psavert")
