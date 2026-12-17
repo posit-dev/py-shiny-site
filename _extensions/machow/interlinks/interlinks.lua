@@ -272,13 +272,17 @@ local function report_broken_link(link, search_object, replacement)
 end
 
 function Link(link)
+    -- Quarto 1 percent-encodes the backticks of a link target, and Quarto 2
+    -- keeps them as written. Look for the encoded form in both.
+    local target = link.target:gsub("`", "%%60")
+
     -- do not process regular links ----
-    if not link.target:match("%%60") then
+    if not target:match("%%60") then
         return link
     end
 
     -- lookup item ----
-    local search = build_search_object(link.target)
+    local search = build_search_object(target)
     local item = lookup(search)
 
     -- determine replacement, used if no link text specified ----
@@ -378,6 +382,15 @@ return {
                 autolink = false
             end
 
+            -- Quarto 1 runs filters from the document's directory, so a path
+            -- built from `quarto.project.offset` finds the project root.
+            -- Quarto 2 does not change directory per document; use the
+            -- absolute project directory there.
+            local root = quarto.project.offset
+            if quarto.version >= "2" then
+                root = quarto.project.directory
+            end
+
             local aliases
             if meta.interlinks and meta.interlinks.aliases then
                 aliases = meta.interlinks.aliases
@@ -388,7 +401,7 @@ return {
             -- process sources
             if meta.interlinks and meta.interlinks.sources then
                 for k, v in pairs(meta.interlinks.sources) do
-                    local base_name = quarto.project.offset .. "/_inv/" .. k .. "_objects"
+                    local base_name = root .. "/_inv/" .. k .. "_objects"
                     json = read_inv_text_or_json(base_name)
                     prefix = pandoc.utils.stringify(v.url)
                     if json ~= nil then
@@ -396,7 +409,7 @@ return {
                     end
                 end
             end
-            json = read_inv_text_or_json(quarto.project.offset .. "/objects")
+            json = read_inv_text_or_json(root .. "/objects")
             if json ~= nil then
                 fixup_json(json, "/")
             end
