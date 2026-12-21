@@ -100,6 +100,13 @@ jobs:
       - name: Generated-api anchor fixup
         run: make test-api-anchors
 
+      # Renders a one-page project with q2, so it needs the shinylive web assets.
+      - name: Set up shinylive web assets
+        uses: ./.github/internal/setup-shinylive-assets
+
+      - name: Quarto 2 shinylive and interlinks filters
+        run: make test-quarto2-filters
+
   done-test-docs:
     if: always()
     needs: [relevant-functions, shinylive-links, unit]
